@@ -66,10 +66,10 @@ function xc() {
       o.JS_MD5_NO_WINDOW && (n = !1);
       var i = !n && typeof self == "object", a = !o.JS_MD5_NO_NODE_JS && typeof process == "object" && process.versions && process.versions.node;
       a ? o = bc : i && (o = self);
-      var l = !o.JS_MD5_NO_COMMON_JS && !0 && e.exports, f = !o.JS_MD5_NO_ARRAY_BUFFER && typeof ArrayBuffer < "u", c = "0123456789abcdef".split(""), m = [128, 32768, 8388608, -2147483648], b = [0, 8, 16, 24], x = ["hex", "array", "digest", "buffer", "arrayBuffer", "base64"], O = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""), S = [], $;
+      var l = !o.JS_MD5_NO_COMMON_JS && !0 && e.exports, f = !o.JS_MD5_NO_ARRAY_BUFFER && typeof ArrayBuffer < "u", c = "0123456789abcdef".split(""), m = [128, 32768, 8388608, -2147483648], b = [0, 8, 16, 24], x = ["hex", "array", "digest", "buffer", "arrayBuffer", "base64"], O = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/".split(""), C = [], $;
       if (f) {
         var T = new ArrayBuffer(68);
-        $ = new Uint8Array(T), S = new Uint32Array(T);
+        $ = new Uint8Array(T), C = new Uint32Array(T);
       }
       var L = Array.isArray;
       (o.JS_MD5_NO_NODE_JS || !L) && (L = function(u) {
@@ -108,15 +108,15 @@ function xc() {
         return u;
       }, ae = function(u) {
         var h = Qi, g = Qi.Buffer, d;
-        g.from && !o.JS_MD5_NO_BUFFER_FROM ? d = g.from : d = function(R) {
-          return new g(R);
+        g.from && !o.JS_MD5_NO_BUFFER_FROM ? d = g.from : d = function(S) {
+          return new g(S);
         };
-        var D = function(R) {
-          if (typeof R == "string")
-            return h.createHash("md5").update(R, "utf8").digest("hex");
-          if (R == null)
+        var D = function(S) {
+          if (typeof S == "string")
+            return h.createHash("md5").update(S, "utf8").digest("hex");
+          if (S == null)
             throw new Error(t);
-          return R.constructor === ArrayBuffer && (R = new Uint8Array(R)), L(R) || U(R) || R.constructor === g ? h.createHash("md5").update(d(R)).digest("hex") : u(R);
+          return S.constructor === ArrayBuffer && (S = new Uint8Array(S)), L(S) || U(S) || S.constructor === g ? h.createHash("md5").update(d(S)).digest("hex") : u(S);
         };
         return D;
       }, ge = function(u) {
@@ -138,7 +138,7 @@ function xc() {
       };
       function G(u) {
         if (u)
-          S[0] = S[16] = S[1] = S[2] = S[3] = S[4] = S[5] = S[6] = S[7] = S[8] = S[9] = S[10] = S[11] = S[12] = S[13] = S[14] = S[15] = 0, this.blocks = S, this.buffer8 = $;
+          C[0] = C[16] = C[1] = C[2] = C[3] = C[4] = C[5] = C[6] = C[7] = C[8] = C[9] = C[10] = C[11] = C[12] = C[13] = C[14] = C[15] = 0, this.blocks = C, this.buffer8 = $;
         else if (f) {
           var h = new ArrayBuffer(68);
           this.buffer8 = new Uint8Array(h), this.blocks = new Uint32Array(h);
@@ -151,21 +151,21 @@ function xc() {
           throw new Error(r);
         var h = V(u);
         u = h[0];
-        for (var g = h[1], d, D = 0, R, k = u.length, N = this.blocks, Y = this.buffer8; D < k; ) {
+        for (var g = h[1], d, D = 0, S, k = u.length, N = this.blocks, Y = this.buffer8; D < k; ) {
           if (this.hashed && (this.hashed = !1, N[0] = N[16], N[16] = N[1] = N[2] = N[3] = N[4] = N[5] = N[6] = N[7] = N[8] = N[9] = N[10] = N[11] = N[12] = N[13] = N[14] = N[15] = 0), g)
             if (f)
-              for (R = this.start; D < k && R < 64; ++D)
-                d = u.charCodeAt(D), d < 128 ? Y[R++] = d : d < 2048 ? (Y[R++] = 192 | d >>> 6, Y[R++] = 128 | d & 63) : d < 55296 || d >= 57344 ? (Y[R++] = 224 | d >>> 12, Y[R++] = 128 | d >>> 6 & 63, Y[R++] = 128 | d & 63) : (d = 65536 + ((d & 1023) << 10 | u.charCodeAt(++D) & 1023), Y[R++] = 240 | d >>> 18, Y[R++] = 128 | d >>> 12 & 63, Y[R++] = 128 | d >>> 6 & 63, Y[R++] = 128 | d & 63);
+              for (S = this.start; D < k && S < 64; ++D)
+                d = u.charCodeAt(D), d < 128 ? Y[S++] = d : d < 2048 ? (Y[S++] = 192 | d >>> 6, Y[S++] = 128 | d & 63) : d < 55296 || d >= 57344 ? (Y[S++] = 224 | d >>> 12, Y[S++] = 128 | d >>> 6 & 63, Y[S++] = 128 | d & 63) : (d = 65536 + ((d & 1023) << 10 | u.charCodeAt(++D) & 1023), Y[S++] = 240 | d >>> 18, Y[S++] = 128 | d >>> 12 & 63, Y[S++] = 128 | d >>> 6 & 63, Y[S++] = 128 | d & 63);
             else
-              for (R = this.start; D < k && R < 64; ++D)
-                d = u.charCodeAt(D), d < 128 ? N[R >>> 2] |= d << b[R++ & 3] : d < 2048 ? (N[R >>> 2] |= (192 | d >>> 6) << b[R++ & 3], N[R >>> 2] |= (128 | d & 63) << b[R++ & 3]) : d < 55296 || d >= 57344 ? (N[R >>> 2] |= (224 | d >>> 12) << b[R++ & 3], N[R >>> 2] |= (128 | d >>> 6 & 63) << b[R++ & 3], N[R >>> 2] |= (128 | d & 63) << b[R++ & 3]) : (d = 65536 + ((d & 1023) << 10 | u.charCodeAt(++D) & 1023), N[R >>> 2] |= (240 | d >>> 18) << b[R++ & 3], N[R >>> 2] |= (128 | d >>> 12 & 63) << b[R++ & 3], N[R >>> 2] |= (128 | d >>> 6 & 63) << b[R++ & 3], N[R >>> 2] |= (128 | d & 63) << b[R++ & 3]);
+              for (S = this.start; D < k && S < 64; ++D)
+                d = u.charCodeAt(D), d < 128 ? N[S >>> 2] |= d << b[S++ & 3] : d < 2048 ? (N[S >>> 2] |= (192 | d >>> 6) << b[S++ & 3], N[S >>> 2] |= (128 | d & 63) << b[S++ & 3]) : d < 55296 || d >= 57344 ? (N[S >>> 2] |= (224 | d >>> 12) << b[S++ & 3], N[S >>> 2] |= (128 | d >>> 6 & 63) << b[S++ & 3], N[S >>> 2] |= (128 | d & 63) << b[S++ & 3]) : (d = 65536 + ((d & 1023) << 10 | u.charCodeAt(++D) & 1023), N[S >>> 2] |= (240 | d >>> 18) << b[S++ & 3], N[S >>> 2] |= (128 | d >>> 12 & 63) << b[S++ & 3], N[S >>> 2] |= (128 | d >>> 6 & 63) << b[S++ & 3], N[S >>> 2] |= (128 | d & 63) << b[S++ & 3]);
           else if (f)
-            for (R = this.start; D < k && R < 64; ++D)
-              Y[R++] = u[D];
+            for (S = this.start; D < k && S < 64; ++D)
+              Y[S++] = u[D];
           else
-            for (R = this.start; D < k && R < 64; ++D)
-              N[R >>> 2] |= u[D] << b[R++ & 3];
-          this.lastByteIndex = R, this.bytes += R - this.start, R >= 64 ? (this.start = R - 64, this.hash(), this.hashed = !0) : this.start = R;
+            for (S = this.start; D < k && S < 64; ++D)
+              N[S >>> 2] |= u[D] << b[S++ & 3];
+          this.lastByteIndex = S, this.bytes += S - this.start, S >= 64 ? (this.start = S - 64, this.hash(), this.hashed = !0) : this.start = S;
         }
         return this.bytes > 4294967295 && (this.hBytes += this.bytes / 4294967296 << 0, this.bytes = this.bytes % 4294967296), this;
       }, G.prototype.finalize = function() {
@@ -175,8 +175,8 @@ function xc() {
           u[h >>> 2] |= m[h & 3], h >= 56 && (this.hashed || this.hash(), u[0] = u[16], u[16] = u[1] = u[2] = u[3] = u[4] = u[5] = u[6] = u[7] = u[8] = u[9] = u[10] = u[11] = u[12] = u[13] = u[14] = u[15] = 0), u[14] = this.bytes << 3, u[15] = this.hBytes << 3 | this.bytes >>> 29, this.hash();
         }
       }, G.prototype.hash = function() {
-        var u, h, g, d, D, R, k = this.blocks;
-        this.first ? (u = k[0] - 680876937, u = (u << 7 | u >>> 25) - 271733879 << 0, d = (-1732584194 ^ u & 2004318071) + k[1] - 117830708, d = (d << 12 | d >>> 20) + u << 0, g = (-271733879 ^ d & (u ^ -271733879)) + k[2] - 1126478375, g = (g << 17 | g >>> 15) + d << 0, h = (u ^ g & (d ^ u)) + k[3] - 1316259209, h = (h << 22 | h >>> 10) + g << 0) : (u = this.h0, h = this.h1, g = this.h2, d = this.h3, u += (d ^ h & (g ^ d)) + k[0] - 680876936, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[1] - 389564586, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[2] + 606105819, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[3] - 1044525330, h = (h << 22 | h >>> 10) + g << 0), u += (d ^ h & (g ^ d)) + k[4] - 176418897, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[5] + 1200080426, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[6] - 1473231341, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[7] - 45705983, h = (h << 22 | h >>> 10) + g << 0, u += (d ^ h & (g ^ d)) + k[8] + 1770035416, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[9] - 1958414417, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[10] - 42063, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[11] - 1990404162, h = (h << 22 | h >>> 10) + g << 0, u += (d ^ h & (g ^ d)) + k[12] + 1804603682, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[13] - 40341101, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[14] - 1502002290, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[15] + 1236535329, h = (h << 22 | h >>> 10) + g << 0, u += (g ^ d & (h ^ g)) + k[1] - 165796510, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[6] - 1069501632, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[11] + 643717713, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[0] - 373897302, h = (h << 20 | h >>> 12) + g << 0, u += (g ^ d & (h ^ g)) + k[5] - 701558691, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[10] + 38016083, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[15] - 660478335, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[4] - 405537848, h = (h << 20 | h >>> 12) + g << 0, u += (g ^ d & (h ^ g)) + k[9] + 568446438, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[14] - 1019803690, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[3] - 187363961, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[8] + 1163531501, h = (h << 20 | h >>> 12) + g << 0, u += (g ^ d & (h ^ g)) + k[13] - 1444681467, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[2] - 51403784, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[7] + 1735328473, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[12] - 1926607734, h = (h << 20 | h >>> 12) + g << 0, D = h ^ g, u += (D ^ d) + k[5] - 378558, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[8] - 2022574463, d = (d << 11 | d >>> 21) + u << 0, R = d ^ u, g += (R ^ h) + k[11] + 1839030562, g = (g << 16 | g >>> 16) + d << 0, h += (R ^ g) + k[14] - 35309556, h = (h << 23 | h >>> 9) + g << 0, D = h ^ g, u += (D ^ d) + k[1] - 1530992060, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[4] + 1272893353, d = (d << 11 | d >>> 21) + u << 0, R = d ^ u, g += (R ^ h) + k[7] - 155497632, g = (g << 16 | g >>> 16) + d << 0, h += (R ^ g) + k[10] - 1094730640, h = (h << 23 | h >>> 9) + g << 0, D = h ^ g, u += (D ^ d) + k[13] + 681279174, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[0] - 358537222, d = (d << 11 | d >>> 21) + u << 0, R = d ^ u, g += (R ^ h) + k[3] - 722521979, g = (g << 16 | g >>> 16) + d << 0, h += (R ^ g) + k[6] + 76029189, h = (h << 23 | h >>> 9) + g << 0, D = h ^ g, u += (D ^ d) + k[9] - 640364487, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[12] - 421815835, d = (d << 11 | d >>> 21) + u << 0, R = d ^ u, g += (R ^ h) + k[15] + 530742520, g = (g << 16 | g >>> 16) + d << 0, h += (R ^ g) + k[2] - 995338651, h = (h << 23 | h >>> 9) + g << 0, u += (g ^ (h | ~d)) + k[0] - 198630844, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[7] + 1126891415, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[14] - 1416354905, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[5] - 57434055, h = (h << 21 | h >>> 11) + g << 0, u += (g ^ (h | ~d)) + k[12] + 1700485571, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[3] - 1894986606, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[10] - 1051523, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[1] - 2054922799, h = (h << 21 | h >>> 11) + g << 0, u += (g ^ (h | ~d)) + k[8] + 1873313359, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[15] - 30611744, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[6] - 1560198380, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[13] + 1309151649, h = (h << 21 | h >>> 11) + g << 0, u += (g ^ (h | ~d)) + k[4] - 145523070, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[11] - 1120210379, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[2] + 718787259, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[9] - 343485551, h = (h << 21 | h >>> 11) + g << 0, this.first ? (this.h0 = u + 1732584193 << 0, this.h1 = h - 271733879 << 0, this.h2 = g - 1732584194 << 0, this.h3 = d + 271733878 << 0, this.first = !1) : (this.h0 = this.h0 + u << 0, this.h1 = this.h1 + h << 0, this.h2 = this.h2 + g << 0, this.h3 = this.h3 + d << 0);
+        var u, h, g, d, D, S, k = this.blocks;
+        this.first ? (u = k[0] - 680876937, u = (u << 7 | u >>> 25) - 271733879 << 0, d = (-1732584194 ^ u & 2004318071) + k[1] - 117830708, d = (d << 12 | d >>> 20) + u << 0, g = (-271733879 ^ d & (u ^ -271733879)) + k[2] - 1126478375, g = (g << 17 | g >>> 15) + d << 0, h = (u ^ g & (d ^ u)) + k[3] - 1316259209, h = (h << 22 | h >>> 10) + g << 0) : (u = this.h0, h = this.h1, g = this.h2, d = this.h3, u += (d ^ h & (g ^ d)) + k[0] - 680876936, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[1] - 389564586, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[2] + 606105819, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[3] - 1044525330, h = (h << 22 | h >>> 10) + g << 0), u += (d ^ h & (g ^ d)) + k[4] - 176418897, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[5] + 1200080426, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[6] - 1473231341, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[7] - 45705983, h = (h << 22 | h >>> 10) + g << 0, u += (d ^ h & (g ^ d)) + k[8] + 1770035416, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[9] - 1958414417, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[10] - 42063, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[11] - 1990404162, h = (h << 22 | h >>> 10) + g << 0, u += (d ^ h & (g ^ d)) + k[12] + 1804603682, u = (u << 7 | u >>> 25) + h << 0, d += (g ^ u & (h ^ g)) + k[13] - 40341101, d = (d << 12 | d >>> 20) + u << 0, g += (h ^ d & (u ^ h)) + k[14] - 1502002290, g = (g << 17 | g >>> 15) + d << 0, h += (u ^ g & (d ^ u)) + k[15] + 1236535329, h = (h << 22 | h >>> 10) + g << 0, u += (g ^ d & (h ^ g)) + k[1] - 165796510, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[6] - 1069501632, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[11] + 643717713, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[0] - 373897302, h = (h << 20 | h >>> 12) + g << 0, u += (g ^ d & (h ^ g)) + k[5] - 701558691, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[10] + 38016083, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[15] - 660478335, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[4] - 405537848, h = (h << 20 | h >>> 12) + g << 0, u += (g ^ d & (h ^ g)) + k[9] + 568446438, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[14] - 1019803690, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[3] - 187363961, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[8] + 1163531501, h = (h << 20 | h >>> 12) + g << 0, u += (g ^ d & (h ^ g)) + k[13] - 1444681467, u = (u << 5 | u >>> 27) + h << 0, d += (h ^ g & (u ^ h)) + k[2] - 51403784, d = (d << 9 | d >>> 23) + u << 0, g += (u ^ h & (d ^ u)) + k[7] + 1735328473, g = (g << 14 | g >>> 18) + d << 0, h += (d ^ u & (g ^ d)) + k[12] - 1926607734, h = (h << 20 | h >>> 12) + g << 0, D = h ^ g, u += (D ^ d) + k[5] - 378558, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[8] - 2022574463, d = (d << 11 | d >>> 21) + u << 0, S = d ^ u, g += (S ^ h) + k[11] + 1839030562, g = (g << 16 | g >>> 16) + d << 0, h += (S ^ g) + k[14] - 35309556, h = (h << 23 | h >>> 9) + g << 0, D = h ^ g, u += (D ^ d) + k[1] - 1530992060, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[4] + 1272893353, d = (d << 11 | d >>> 21) + u << 0, S = d ^ u, g += (S ^ h) + k[7] - 155497632, g = (g << 16 | g >>> 16) + d << 0, h += (S ^ g) + k[10] - 1094730640, h = (h << 23 | h >>> 9) + g << 0, D = h ^ g, u += (D ^ d) + k[13] + 681279174, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[0] - 358537222, d = (d << 11 | d >>> 21) + u << 0, S = d ^ u, g += (S ^ h) + k[3] - 722521979, g = (g << 16 | g >>> 16) + d << 0, h += (S ^ g) + k[6] + 76029189, h = (h << 23 | h >>> 9) + g << 0, D = h ^ g, u += (D ^ d) + k[9] - 640364487, u = (u << 4 | u >>> 28) + h << 0, d += (D ^ u) + k[12] - 421815835, d = (d << 11 | d >>> 21) + u << 0, S = d ^ u, g += (S ^ h) + k[15] + 530742520, g = (g << 16 | g >>> 16) + d << 0, h += (S ^ g) + k[2] - 995338651, h = (h << 23 | h >>> 9) + g << 0, u += (g ^ (h | ~d)) + k[0] - 198630844, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[7] + 1126891415, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[14] - 1416354905, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[5] - 57434055, h = (h << 21 | h >>> 11) + g << 0, u += (g ^ (h | ~d)) + k[12] + 1700485571, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[3] - 1894986606, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[10] - 1051523, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[1] - 2054922799, h = (h << 21 | h >>> 11) + g << 0, u += (g ^ (h | ~d)) + k[8] + 1873313359, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[15] - 30611744, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[6] - 1560198380, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[13] + 1309151649, h = (h << 21 | h >>> 11) + g << 0, u += (g ^ (h | ~d)) + k[4] - 145523070, u = (u << 6 | u >>> 26) + h << 0, d += (h ^ (u | ~g)) + k[11] - 1120210379, d = (d << 10 | d >>> 22) + u << 0, g += (u ^ (d | ~h)) + k[2] + 718787259, g = (g << 15 | g >>> 17) + d << 0, h += (d ^ (g | ~u)) + k[9] - 343485551, h = (h << 21 | h >>> 11) + g << 0, this.first ? (this.h0 = u + 1732584193 << 0, this.h1 = h - 271733879 << 0, this.h2 = g - 1732584194 << 0, this.h3 = d + 271733878 << 0, this.first = !1) : (this.h0 = this.h0 + u << 0, this.h1 = this.h1 + h << 0, this.h2 = this.h2 + g << 0, this.h3 = this.h3 + d << 0);
       }, G.prototype.hex = function() {
         this.finalize();
         var u = this.h0, h = this.h1, g = this.h2, d = this.h3;
@@ -207,15 +207,15 @@ function xc() {
         var u = new ArrayBuffer(16), h = new Uint32Array(u);
         return h[0] = this.h0, h[1] = this.h1, h[2] = this.h2, h[3] = this.h3, u;
       }, G.prototype.buffer = G.prototype.arrayBuffer, G.prototype.base64 = function() {
-        for (var u, h, g, d = "", D = this.array(), R = 0; R < 15; )
-          u = D[R++], h = D[R++], g = D[R++], d += O[u >>> 2] + O[(u << 4 | h >>> 4) & 63] + O[(h << 2 | g >>> 6) & 63] + O[g & 63];
-        return u = D[R], d += O[u >>> 2] + O[u << 4 & 63] + "==", d;
+        for (var u, h, g, d = "", D = this.array(), S = 0; S < 15; )
+          u = D[S++], h = D[S++], g = D[S++], d += O[u >>> 2] + O[(u << 4 | h >>> 4) & 63] + O[(h << 2 | g >>> 6) & 63] + O[g & 63];
+        return u = D[S], d += O[u >>> 2] + O[u << 4 & 63] + "==", d;
       };
       function Be(u, h) {
         var g, d = V(u);
         if (u = d[0], d[1]) {
-          var D = [], R = u.length, k = 0, N;
-          for (g = 0; g < R; ++g)
+          var D = [], S = u.length, k = 0, N;
+          for (g = 0; g < S; ++g)
             N = u.charCodeAt(g), N < 128 ? D[k++] = N : N < 2048 ? (D[k++] = 192 | N >>> 6, D[k++] = 128 | N & 63) : N < 55296 || N >= 57344 ? (D[k++] = 224 | N >>> 12, D[k++] = 128 | N >>> 6 & 63, D[k++] = 128 | N & 63) : (N = 65536 + ((N & 1023) << 10 | u.charCodeAt(++g) & 1023), D[k++] = 240 | N >>> 18, D[k++] = 128 | N >>> 12 & 63, D[k++] = 128 | N >>> 6 & 63, D[k++] = 128 | N & 63);
           u = D;
         }
@@ -281,12 +281,12 @@ const Xa = () => {
   } catch {
     return !1;
   }
-}, Sc = () => new Promise((e, t) => {
+}, Cc = () => new Promise((e, t) => {
   e(_c());
-}), Cc = () => new Promise((e, t) => {
+}), Rc = () => new Promise((e, t) => {
   e(Ac());
 });
-var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function", kt = "undefined", gr = "object", $o = "string", Te = "browser", dt = "cpu", it = "device", Je = "engine", He = "os", ur = "result", A = "name", y = "type", _ = "vendor", C = "version", $e = "architecture", Wr = "major", E = "model", Br = "console", B = "mobile", ee = "tablet", he = "smarttv", rt = "wearable", dn = "xr", jr = "embedded", Tr = "inapp", Zo = "brands", Ht = "formFactors", Qo = "fullVersionList", fr = "platform", ei = "platformVersion", Bn = "bitness", Pt = "sec-ch-ua", kc = Pt + "-full-version-list", Oc = Pt + "-arch", Tc = Pt + "-" + Bn, $c = Pt + "-form-factors", Fc = Pt + "-" + B, Pc = Pt + "-" + E, Ya = Pt + "-" + fr, Lc = Ya + "-version", Za = [Zo, Qo, B, E, fr, ei, $e, Ht, Bn], hn = "Amazon", ir = "Apple", na = "ASUS", oa = "BlackBerry", Bt = "Google", ia = "Huawei", fo = "Lenovo", aa = "Honor", pn = "LG", ho = "Microsoft", po = "Motorola", go = "Nvidia", sa = "OnePlus", mo = "OPPO", $r = "Samsung", la = "Sharp", Fr = "Sony", bo = "Xiaomi", wo = "Zebra", ca = "Chrome", ua = "Chromium", _t = "Chromecast", yn = "Edge", Pr = "Firefox", Lr = "Opera", vo = "Facebook", fa = "Sogou", ar = "Mobile ", Ir = " Browser", Fo = "Windows", Ic = typeof window !== kt, Fe = Ic && window.navigator ? window.navigator : void 0, Ct = Fe && Fe.userAgentData ? Fe.userAgentData : void 0, Nc = function(e, t) {
+var Sc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function", kt = "undefined", gr = "object", $o = "string", Te = "browser", dt = "cpu", it = "device", Je = "engine", He = "os", ur = "result", A = "name", y = "type", _ = "vendor", R = "version", $e = "architecture", Wr = "major", E = "model", Br = "console", B = "mobile", ee = "tablet", he = "smarttv", rt = "wearable", dn = "xr", jr = "embedded", Tr = "inapp", Zo = "brands", Ht = "formFactors", Qo = "fullVersionList", fr = "platform", ei = "platformVersion", Bn = "bitness", Pt = "sec-ch-ua", kc = Pt + "-full-version-list", Oc = Pt + "-arch", Tc = Pt + "-" + Bn, $c = Pt + "-form-factors", Fc = Pt + "-" + B, Pc = Pt + "-" + E, Ya = Pt + "-" + fr, Lc = Ya + "-version", Za = [Zo, Qo, B, E, fr, ei, $e, Ht, Bn], hn = "Amazon", ir = "Apple", na = "ASUS", oa = "BlackBerry", Bt = "Google", ia = "Huawei", fo = "Lenovo", aa = "Honor", pn = "LG", ho = "Microsoft", po = "Motorola", go = "Nvidia", sa = "OnePlus", mo = "OPPO", $r = "Samsung", la = "Sharp", Fr = "Sony", bo = "Xiaomi", wo = "Zebra", ca = "Chrome", ua = "Chromium", _t = "Chromecast", yn = "Edge", Pr = "Firefox", Lr = "Opera", vo = "Facebook", fa = "Sogou", ar = "Mobile ", Ir = " Browser", Fo = "Windows", Ic = typeof window !== kt, Fe = Ic && window.navigator ? window.navigator : void 0, Rt = Fe && Fe.userAgentData ? Fe.userAgentData : void 0, Nc = function(e, t) {
   var r = {}, n = t;
   if (!On(t)) {
     n = {};
@@ -397,16 +397,16 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /\b(?:crmo|crios)\/([\w\.]+)/i
       // Chrome for Android/iOS
     ],
-    [C, [A, ar + "Chrome"]],
+    [R, [A, ar + "Chrome"]],
     [
       /webview.+edge\/([\w\.]+)/i
       // Microsoft Edge
     ],
-    [C, [A, yn + " WebView"]],
+    [R, [A, yn + " WebView"]],
     [
       /edg(?:e|ios|a)?\/([\w\.]+)/i
     ],
-    [C, [A, "Edge"]],
+    [R, [A, "Edge"]],
     [
       // Presto based
       /(opera mini)\/([-\w\.]+)/i,
@@ -416,33 +416,33 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(opera)(?:.+version\/|[\/ ]+)([\w\.]+)/i
       // Opera
     ],
-    [A, C],
+    [A, R],
     [
       /opios[\/ ]+([\w\.]+)/i
       // Opera mini on iphone >= 8.0
     ],
-    [C, [A, Lr + " Mini"]],
+    [R, [A, Lr + " Mini"]],
     [
       /\bop(?:rg)?x\/([\w\.]+)/i
       // Opera GX
     ],
-    [C, [A, Lr + " GX"]],
+    [R, [A, Lr + " GX"]],
     [
       /\bopr\/([\w\.]+)/i
       // Opera Webkit
     ],
-    [C, [A, Lr]],
+    [R, [A, Lr]],
     [
       // Mixed
       /\bb[ai]*d(?:uhd|[ub]*[aekoprswx]{5,6})[\/ ]?([\w\.]+)/i
       // Baidu
     ],
-    [C, [A, "Baidu"]],
+    [R, [A, "Baidu"]],
     [
       /\b(?:mxbrowser|mxios|myie2)\/?([-\w\.]*)\b/i
       // Maxthon
     ],
-    [C, [A, "Maxthon"]],
+    [R, [A, "Maxthon"]],
     [
       /(kindle)\/([\w\.]+)/i,
       // Kindle
@@ -461,22 +461,22 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(ecosia|weibo)(?:__| \w+@)([\d\.]+)/i
       // Ecosia/Weibo
     ],
-    [A, C],
+    [A, R],
     [
       /quark(?:pc)?\/([-\w\.]+)/i
       // Quark
     ],
-    [C, [A, "Quark"]],
+    [R, [A, "Quark"]],
     [
       /\bddg\/([\w\.]+)/i
       // DuckDuckGo
     ],
-    [C, [A, "DuckDuckGo"]],
+    [R, [A, "DuckDuckGo"]],
     [
       /(?:\buc? ?browser|(?:juc.+)ucweb)[\/ ]?([\w\.]+)/i
       // UCBrowser
     ],
-    [C, [A, "UCBrowser"]],
+    [R, [A, "UCBrowser"]],
     [
       /microm.+\bqbcore\/([\w\.]+)/i,
       // WeChat Desktop for Windows Built-in Browser
@@ -484,97 +484,97 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /micromessenger\/([\w\.]+)/i
       // WeChat
     ],
-    [C, [A, "WeChat"]],
+    [R, [A, "WeChat"]],
     [
       /konqueror\/([\w\.]+)/i
       // Konqueror
     ],
-    [C, [A, "Konqueror"]],
+    [R, [A, "Konqueror"]],
     [
       /trident.+rv[: ]([\w\.]{1,9})\b.+like gecko/i
       // IE11
     ],
-    [C, [A, "IE"]],
+    [R, [A, "IE"]],
     [
       /ya(?:search)?browser\/([\w\.]+)/i
       // Yandex
     ],
-    [C, [A, "Yandex"]],
+    [R, [A, "Yandex"]],
     [
       /slbrowser\/([\w\.]+)/i
       // Smart Lenovo Browser
     ],
-    [C, [A, "Smart " + fo + Ir]],
+    [R, [A, "Smart " + fo + Ir]],
     [
       /(avast|avg)\/([\w\.]+)/i
       // Avast/AVG Secure Browser
     ],
-    [[A, /(.+)/, "$1 Secure" + Ir], C],
+    [[A, /(.+)/, "$1 Secure" + Ir], R],
     [
       /\bfocus\/([\w\.]+)/i
       // Firefox Focus
     ],
-    [C, [A, Pr + " Focus"]],
+    [R, [A, Pr + " Focus"]],
     [
       /\bopt\/([\w\.]+)/i
       // Opera Touch
     ],
-    [C, [A, Lr + " Touch"]],
+    [R, [A, Lr + " Touch"]],
     [
       /coc_coc\w+\/([\w\.]+)/i
       // Coc Coc Browser
     ],
-    [C, [A, "Coc Coc"]],
+    [R, [A, "Coc Coc"]],
     [
       /dolfin\/([\w\.]+)/i
       // Dolphin
     ],
-    [C, [A, "Dolphin"]],
+    [R, [A, "Dolphin"]],
     [
       /coast\/([\w\.]+)/i
       // Opera Coast
     ],
-    [C, [A, Lr + " Coast"]],
+    [R, [A, Lr + " Coast"]],
     [
       /miuibrowser\/([\w\.]+)/i
       // MIUI Browser
     ],
-    [C, [A, "MIUI" + Ir]],
+    [R, [A, "MIUI" + Ir]],
     [
       /fxios\/([\w\.-]+)/i
       // Firefox for iOS
     ],
-    [C, [A, ar + Pr]],
+    [R, [A, ar + Pr]],
     [
       /\bqihoobrowser\/?([\w\.]*)/i
       // 360
     ],
-    [C, [A, "360"]],
+    [R, [A, "360"]],
     [
       /\b(qq)\/([\w\.]+)/i
       // QQ
     ],
-    [[A, /(.+)/, "$1Browser"], C],
+    [[A, /(.+)/, "$1Browser"], R],
     [
       /(oculus|sailfish|huawei|vivo|pico)browser\/([\w\.]+)/i
     ],
-    [[A, /(.+)/, "$1" + Ir], C],
+    [[A, /(.+)/, "$1" + Ir], R],
     [
       // Oculus/Sailfish/HuaweiBrowser/VivoBrowser/PicoBrowser
       /samsungbrowser\/([\w\.]+)/i
       // Samsung Internet
     ],
-    [C, [A, $r + " Internet"]],
+    [R, [A, $r + " Internet"]],
     [
       /metasr[\/ ]?([\d\.]+)/i
       // Sogou Explorer
     ],
-    [C, [A, fa + " Explorer"]],
+    [R, [A, fa + " Explorer"]],
     [
       /(sogou)mo\w+\/([\d\.]+)/i
       // Sogou Mobile
     ],
-    [[A, fa + " Mobile"], C],
+    [[A, fa + " Mobile"], R],
     [
       /(electron)\/([\w\.]+) safari/i,
       // Electron-based App
@@ -583,7 +583,7 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /m?(qqbrowser|2345(?=browser|chrome|explorer))\w*[\/ ]?v?([\w\.]+)/i
       // QQ/2345
     ],
-    [A, C],
+    [A, R],
     [
       /(lbbrowser|rekonq)/i
       // LieBao Browser/Rekonq
@@ -595,13 +595,13 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /ome\/([\w\.]+).+qihu (360)[es]e/i
       // 360
     ],
-    [C, A],
+    [R, A],
     [
       // WebView
       /((?:fban\/fbios|fb_iab\/fb4a)(?!.+fbav)|;fbav\/([\w\.]+);)/i
       // Facebook App for iOS & Android
     ],
-    [[A, vo], C, [y, Tr]],
+    [[A, vo], R, [y, Tr]],
     [
       /(kakao(?:talk|story))[\/ ]([\w\.]+)/i,
       // Kakao App
@@ -620,17 +620,17 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(instagram|snapchat|klarna)[\/ ]([-\w\.]+)/i
       // Instagram/Snapchat/Klarna
     ],
-    [A, C, [y, Tr]],
+    [A, R, [y, Tr]],
     [
       /\bgsa\/([\w\.]+) .*safari\//i
       // Google Search Appliance on iOS
     ],
-    [C, [A, "GSA"], [y, Tr]],
+    [R, [A, "GSA"], [y, Tr]],
     [
       /musical_ly(?:.+app_?version\/|_)([\w\.]+)/i
       // TikTok
     ],
-    [C, [A, "TikTok"], [y, Tr]],
+    [R, [A, "TikTok"], [y, Tr]],
     [
       /\[(linkedin)app\]/i
       // LinkedIn App for iOS & Android
@@ -640,42 +640,42 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(chromium)[\/ ]([-\w\.]+)/i
       // Chromium
     ],
-    [A, C],
+    [A, R],
     [
       /headlesschrome(?:\/([\w\.]+)| )/i
       // Chrome Headless
     ],
-    [C, [A, ca + " Headless"]],
+    [R, [A, ca + " Headless"]],
     [
       /wv\).+chrome\/([\w\.]+).+edgw\//i
       // Edge WebView2
     ],
-    [C, [A, yn + " WebView2"]],
+    [R, [A, yn + " WebView2"]],
     [
       / wv\).+(chrome)\/([\w\.]+)/i
       // Chrome WebView
     ],
-    [[A, ca + " WebView"], C],
+    [[A, ca + " WebView"], R],
     [
       /droid.+ version\/([\w\.]+)\b.+(?:mobile safari|safari)/i
       // Android Browser
     ],
-    [C, [A, "Android" + Ir]],
+    [R, [A, "Android" + Ir]],
     [
       /chrome\/([\w\.]+) mobile/i
       // Chrome Mobile
     ],
-    [C, [A, ar + "Chrome"]],
+    [R, [A, ar + "Chrome"]],
     [
       /(chrome|omniweb|arora|[tizenoka]{5} ?browser)\/v?([\w\.]+)/i
       // Chrome/OmniWeb/Arora/Tizen/Nokia
     ],
-    [A, C],
+    [A, R],
     [
       /version\/([\w\.\,]+) .*mobile(?:\/\w+ | ?)safari/i
       // Safari Mobile
     ],
-    [C, [A, ar + "Safari"]],
+    [R, [A, ar + "Safari"]],
     [
       /iphone .*mobile(?:\/\w+ | ?)safari/i
     ],
@@ -684,37 +684,37 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /version\/([\w\.\,]+) .*(safari)/i
       // Safari
     ],
-    [C, A],
+    [R, A],
     [
       /webkit.+?(mobile ?safari|safari)(\/[\w\.]+)/i
       // Safari < 3.0
     ],
-    [A, [C, "1"]],
+    [A, [R, "1"]],
     [
       /(webkit|khtml)\/([\w\.]+)/i
     ],
-    [A, C],
+    [A, R],
     [
       // Gecko based
       /(?:mobile|tablet);.*(firefox)\/([\w\.-]+)/i
       // Firefox Mobile
     ],
-    [[A, ar + Pr], C],
+    [[A, ar + Pr], R],
     [
       /(navigator|netscape\d?)\/([-\w\.]+)/i
       // Netscape
     ],
-    [[A, "Netscape"], C],
+    [[A, "Netscape"], R],
     [
       /(wolvic|librewolf)\/([\w\.]+)/i
       // Wolvic/LibreWolf
     ],
-    [A, C],
+    [A, R],
     [
       /mobile vr; rv:([\w\.]+)\).+firefox/i
       // Firefox Reality
     ],
-    [C, [A, Pr + " Reality"]],
+    [R, [A, Pr + " Reality"]],
     [
       /ekiohf.+(flow)\/([\w\.]+)/i,
       // Flow
@@ -734,12 +734,12 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /\b(links) \(([\w\.]+)/i
       // Links
     ],
-    [A, [C, /_/g, "."]],
+    [A, [R, /_/g, "."]],
     [
       /(cobalt)\/([\w\.]+)/i
       // Cobalt
     ],
-    [A, [C, /[^\d\.]+./, pr]]
+    [A, [R, /[^\d\.]+./, pr]]
   ],
   cpu: [
     [
@@ -1397,17 +1397,17 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /windows.+ edge\/([\w\.]+)/i
       // EdgeHTML
     ],
-    [C, [A, yn + "HTML"]],
+    [R, [A, yn + "HTML"]],
     [
       /(arkweb)\/([\w\.]+)/i
       // ArkWeb
     ],
-    [A, C],
+    [A, R],
     [
       /webkit\/537\.36.+chrome\/(?!27)([\w\.]+)/i
       // Blink
     ],
-    [C, [A, "Blink"]],
+    [R, [A, "Blink"]],
     [
       /(presto)\/([\w\.]+)/i,
       // Presto
@@ -1422,7 +1422,7 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /\b(libweb)/i
       // LibWeb
     ],
-    [A, C],
+    [A, R],
     [
       /ladybird\//i
     ],
@@ -1431,7 +1431,7 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /rv\:([\w\.]{1,9})\b.+(gecko)/i
       // Gecko
     ],
-    [C, A]
+    [R, A]
   ],
   os: [
     [
@@ -1439,24 +1439,24 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(windows nt) (6\.[23]); arm/i
       // Windows RT
     ],
-    [[A, /N/, "R"], [C, ot, da]],
+    [[A, /N/, "R"], [R, ot, da]],
     [
       /(windows (?:phone|mobile|iot))(?: os)?[\/ ]?([\d\.]*( se)?)/i,
       // Windows IoT/Mobile/Phone
       // Windows NT/3.1/95/98/ME/2000/XP/Vista/7/8/8.1/10/11
       /(windows)[\/ ](1[01]|2000|3\.1|7|8(\.1)?|9[58]|me|server 20\d\d( r2)?|vista|xp)/i
     ],
-    [A, C],
+    [A, R],
     [
       /windows nt ?([\d\.\)]*)(?!.+xbox)/i,
       /\bwin(?=3| ?9|n)(?:nt| 9x )?([\d\.;]*)/i
     ],
-    [[C, /(;|\))/g, "", ot, da], [A, Fo]],
+    [[R, /(;|\))/g, "", ot, da], [A, Fo]],
     [
       /(windows ce)\/?([\d\.]*)/i
       // Windows CE
     ],
-    [A, C],
+    [A, R],
     [
       // iOS/macOS
       /[adehimnop]{4,7}\b(?:.*os ([\w]+) like mac|; opera)/i,
@@ -1464,94 +1464,94 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(?:ios;fbsv\/|iphone.+ios[\/ ])([\d\.]+)/i,
       /cfnetwork\/.+darwin/i
     ],
-    [[C, /_/g, "."], [A, "iOS"]],
+    [[R, /_/g, "."], [A, "iOS"]],
     [
       /(mac os x) ?([\w\. ]*)/i,
       /(macintosh|mac_powerpc\b)(?!.+(haiku|morphos))/i
       // Mac OS
     ],
-    [[A, "macOS"], [C, /_/g, "."]],
+    [[A, "macOS"], [R, /_/g, "."]],
     [
       // Google Chromecast
       /android ([\d\.]+).*crkey/i
       // Google Chromecast, Android-based
     ],
-    [C, [A, _t + " Android"]],
+    [R, [A, _t + " Android"]],
     [
       /fuchsia.*crkey\/([\d\.]+)/i
       // Google Chromecast, Fuchsia-based
     ],
-    [C, [A, _t + " Fuchsia"]],
+    [R, [A, _t + " Fuchsia"]],
     [
       /crkey\/([\d\.]+).*devicetype\/smartspeaker/i
       // Google Chromecast, Linux-based Smart Speaker
     ],
-    [C, [A, _t + " SmartSpeaker"]],
+    [R, [A, _t + " SmartSpeaker"]],
     [
       /linux.*crkey\/([\d\.]+)/i
       // Google Chromecast, Legacy Linux-based
     ],
-    [C, [A, _t + " Linux"]],
+    [R, [A, _t + " Linux"]],
     [
       /crkey\/([\d\.]+)/i
       // Google Chromecast, unknown
     ],
-    [C, [A, _t]],
+    [R, [A, _t]],
     [
       // Mobile OSes
       /droid ([\w\.]+)\b.+(android[- ]x86)/i
       // Android-x86
     ],
-    [C, A],
+    [R, A],
     [
       /(ubuntu) ([\w\.]+) like android/i
       // Ubuntu Touch
     ],
-    [[A, /(.+)/, "$1 Touch"], C],
+    [[A, /(.+)/, "$1 Touch"], R],
     [
       /(harmonyos)[\/ ]?([\d\.]*)/i,
       // HarmonyOS
       // Android/Blackberry/WebOS/QNX/Bada/RIM/KaiOS/Maemo/MeeGo/S40/Sailfish OS/OpenHarmony/Tizen
       /(android|bada|blackberry|kaios|maemo|meego|openharmony|qnx|rim tablet os|sailfish|series40|symbian|tizen)\w*[-\/\.; ]?([\d\.]*)/i
     ],
-    [A, C],
+    [A, R],
     [
       /\(bb(10);/i
       // BlackBerry 10
     ],
-    [C, [A, oa]],
+    [R, [A, oa]],
     [
       /(?:symbian ?os|symbos|s60(?=;)|series ?60)[-\/ ]?([\w\.]*)/i
       // Symbian
     ],
-    [C, [A, "Symbian"]],
+    [R, [A, "Symbian"]],
     [
       /mozilla\/[\d\.]+ \((?:mobile|tablet|tv|mobile; [\w ]+); rv:.+ gecko\/([\w\.]+)/i
       // Firefox OS
     ],
-    [C, [A, Pr + " OS"]],
+    [R, [A, Pr + " OS"]],
     [
       /\b(?:hp)?wos(?:browser)?\/([\w\.]+)/i,
       // WebOS
       /webos(?:[ \/]?|\.tv-20(?=2[2-9]))(\d[\d\.]*)/i
     ],
-    [C, [A, "webOS"]],
+    [R, [A, "webOS"]],
     [
       /web0s;.+?(?:chr[o0]me|safari)\/(\d+)/i
       // https://webostv.developer.lge.com/develop/specifications/web-api-and-web-engine
     ],
-    [[C, ot, { 25: "120", 24: "108", 23: "94", 22: "87", 6: "79", 5: "68", 4: "53", 3: "38", 2: "538", 1: "537", "*": "TV" }], [A, "webOS"]],
+    [[R, ot, { 25: "120", 24: "108", 23: "94", 22: "87", 6: "79", 5: "68", 4: "53", 3: "38", 2: "538", 1: "537", "*": "TV" }], [A, "webOS"]],
     [
       /watch(?: ?os[,\/]|\d,\d\/)([\d\.]+)/i
       // watchOS
     ],
-    [C, [A, "watchOS"]],
+    [R, [A, "watchOS"]],
     [
       // Google ChromeOS
       /(cros) [\w]+(?:\)| ([\w\.]+)\b)/i
       // Chromium OS
     ],
-    [[A, "Chrome OS"], C],
+    [[A, "Chrome OS"], R],
     [
       // Smart TVs
       /panasonic;(viera)/i,
@@ -1589,41 +1589,41 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
       /(haiku) ?(r\d)?/i
       // Haiku
     ],
-    [A, C],
+    [A, R],
     [
       /(sunos) ?([\d\.]*)/i
       // Solaris
     ],
-    [[A, "Solaris"], C],
+    [[A, "Solaris"], R],
     [
       /\b(beos|os\/2|amigaos|openvms|hp-ux|serenityos)/i,
       // BeOS/OS2/AmigaOS/OpenVMS/HP-UX/SerenityOS
       /(unix) ?([\w\.]*)/i
       // UNIX
     ],
-    [A, C]
+    [A, R]
   ]
 }, gn = (function() {
   var e = { init: {}, isIgnore: {}, isIgnoreRgx: {}, toString: {} };
   return pt.call(e.init, [
-    [Te, [A, C, Wr, y]],
+    [Te, [A, R, Wr, y]],
     [dt, [$e]],
     [it, [y, E, _]],
-    [Je, [A, C]],
-    [He, [A, C]]
+    [Je, [A, R]],
+    [He, [A, R]]
   ]), pt.call(e.isIgnore, [
-    [Te, [C, Wr]],
-    [Je, [C]],
-    [He, [C]]
+    [Te, [R, Wr]],
+    [Je, [R]],
+    [He, [R]]
   ]), pt.call(e.isIgnoreRgx, [
     [Te, / ?browser$/i],
     [He, / ?os$/i]
   ]), pt.call(e.toString, [
-    [Te, [A, C]],
+    [Te, [A, R]],
     [dt, [$e]],
     [it, [_, E]],
-    [Je, [A, C]],
-    [He, [A, C]]
+    [Je, [A, R]],
+    [He, [A, R]]
   ]), e;
 })(), Mc = function(e, t) {
   var r = gn.init[t], n = gn.isIgnore[t] || 0, o = gn.isIgnoreRgx[t] || 0, i = gn.toString[t] || 0;
@@ -1633,7 +1633,7 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
   return a.prototype.getItem = function() {
     return e;
   }, a.prototype.withClientHints = function() {
-    return Ct ? Ct.getHighEntropyValues(Za).then(function(l) {
+    return Rt ? Rt.getHighEntropyValues(Za).then(function(l) {
       return e.setCH(new Qa(l, !1)).parseCH().get();
     }) : e.parseCH().get();
   }, a.prototype.withFeatureCheck = function() {
@@ -1653,7 +1653,7 @@ var Rc = "2.0.4", To = 500, ta = "user-agent", pr = "", ra = "?", kn = "function
     for (var f in i)
       typeof this[i[f]] !== kt && (l += (l ? " " : pr) + this[i[f]]);
     return l || kt;
-  }), Ct || (a.prototype.then = function(l) {
+  }), Rt || (a.prototype.then = function(l) {
     var f = this, c = function() {
       for (var b in f)
         f.hasOwnProperty(b) && (this[b] = f[b]);
@@ -1697,10 +1697,10 @@ function ga(e, t, r, n) {
           Fe.brave && typeof Fe.brave.isBrave == kn && this.set(A, "Brave");
           break;
         case it:
-          !this.get(y) && Ct && Ct[B] && this.set(y, B), this.get(E) == "Macintosh" && Fe && typeof Fe.standalone !== kt && Fe.maxTouchPoints && Fe.maxTouchPoints > 2 && this.set(E, "iPad").set(y, ee);
+          !this.get(y) && Rt && Rt[B] && this.set(y, B), this.get(E) == "Macintosh" && Fe && typeof Fe.standalone !== kt && Fe.maxTouchPoints && Fe.maxTouchPoints > 2 && this.set(E, "iPad").set(y, ee);
           break;
         case He:
-          !this.get(A) && Ct && Ct[fr] && this.set(A, Ct[fr]);
+          !this.get(A) && Rt && Rt[fr] && this.set(A, Rt[fr]);
           break;
         case ur:
           var o = this.data, i = function(a) {
@@ -1710,7 +1710,7 @@ function ga(e, t, r, n) {
       }
     return this;
   }, this.parseUA = function() {
-    return this.itemType != ur && Eo.call(this.data, this.ua, this.rgxMap), this.itemType == Te && this.set(Wr, xo(this.get(C))), this;
+    return this.itemType != ur && Eo.call(this.data, this.ua, this.rgxMap), this.itemType == Te && this.set(Wr, xo(this.get(R))), this;
   }, this.parseCH = function() {
     var o = this.uaCH, i = this.rgxMap;
     switch (this.itemType) {
@@ -1720,7 +1720,7 @@ function ga(e, t, r, n) {
         if (a)
           for (var f in a) {
             var c = a[f].brand || a[f], m = a[f].version;
-            this.itemType == Te && !/not.a.brand/i.test(c) && (!l || /Chrom/.test(l) && c != ua || l == yn && /WebView2/.test(c)) && (c = ot(c, Dc), l = this.get(A), l && !/Chrom/.test(l) && /Chrom/.test(c) || this.set(A, c).set(C, m).set(Wr, xo(m)), l = c), this.itemType == Je && c == ua && this.set(C, m);
+            this.itemType == Te && !/not.a.brand/i.test(c) && (!l || /Chrom/.test(l) && c != ua || l == yn && /WebView2/.test(c)) && (c = ot(c, Dc), l = this.get(A), l && !/Chrom/.test(l) && /Chrom/.test(c) || this.set(A, c).set(R, m).set(Wr, xo(m)), l = c), this.itemType == Je && c == ua && this.set(R, m);
           }
         break;
       case dt:
@@ -1735,8 +1735,8 @@ function ga(e, t, r, n) {
         if (o[Ht]) {
           var O;
           if (typeof o[Ht] != "string")
-            for (var S = 0; !O && S < o[Ht].length; )
-              O = ot(o[Ht][S++], ha);
+            for (var C = 0; !O && C < o[Ht].length; )
+              O = ot(o[Ht][C++], ha);
           else
             O = ot(o[Ht], ha);
           this.set(y, O);
@@ -1746,9 +1746,9 @@ function ga(e, t, r, n) {
         var $ = o[fr];
         if ($) {
           var T = o[ei];
-          $ == Fo && (T = parseInt(xo(T), 10) >= 13 ? "11" : "10"), this.set(A, $).set(C, T);
+          $ == Fo && (T = parseInt(xo(T), 10) >= 13 ? "11" : "10"), this.set(A, $).set(R, T);
         }
-        this.get(A) == Fo && o[E] == "Xbox" && this.set(A, "Xbox").set(C, void 0);
+        this.get(A) == Fo && o[E] == "Xbox" && this.set(A, "Xbox").set(R, void 0);
         break;
       case ur:
         var L = this.data, U = function(V) {
@@ -1805,11 +1805,11 @@ function mt(e, t, r) {
     }]
   ]).setUA(o), this;
 }
-mt.VERSION = Rc;
-mt.BROWSER = jn([A, C, Wr, y]);
+mt.VERSION = Sc;
+mt.BROWSER = jn([A, R, Wr, y]);
 mt.CPU = jn([$e]);
 mt.DEVICE = jn([E, _, y, Br, B, he, ee, rt, jr]);
-mt.ENGINE = mt.OS = jn([A, C]);
+mt.ENGINE = mt.OS = jn([A, R]);
 function es(e, t) {
   return function() {
     return e.apply(t, arguments);
@@ -2110,10 +2110,10 @@ function ba(e, t, r) {
     return o = us(o), !r && i ? "[" + o + "]" : o;
   }).join(r ? "." : "") : t;
 }
-function Su(e) {
+function Cu(e) {
   return w.isArray(e) && !e.some(Io);
 }
-const Cu = w.toFlatObject(w, {}, null, function(t) {
+const Ru = w.toFlatObject(w, {}, null, function(t) {
   return /^is[A-Z]/.test(t);
 });
 function zn(e, t, r) {
@@ -2129,22 +2129,22 @@ function zn(e, t, r) {
   const n = r.metaTokens, o = r.visitor || m, i = r.dots, a = r.indexes, f = (r.Blob || typeof Blob < "u" && Blob) && w.isSpecCompliantForm(t);
   if (!w.isFunction(o))
     throw new TypeError("visitor must be a function");
-  function c(S) {
-    if (S === null) return "";
-    if (w.isDate(S))
-      return S.toISOString();
-    if (w.isBoolean(S))
-      return S.toString();
-    if (!f && w.isBlob(S))
+  function c(C) {
+    if (C === null) return "";
+    if (w.isDate(C))
+      return C.toISOString();
+    if (w.isBoolean(C))
+      return C.toString();
+    if (!f && w.isBlob(C))
       throw new j("Blob is not supported. Use a Buffer instead.");
-    return w.isArrayBuffer(S) || w.isTypedArray(S) ? f && typeof Blob == "function" ? new Blob([S]) : Buffer.from(S) : S;
+    return w.isArrayBuffer(C) || w.isTypedArray(C) ? f && typeof Blob == "function" ? new Blob([C]) : Buffer.from(C) : C;
   }
-  function m(S, $, T) {
-    let L = S;
-    if (S && !T && typeof S == "object") {
+  function m(C, $, T) {
+    let L = C;
+    if (C && !T && typeof C == "object") {
       if (w.endsWith($, "{}"))
-        $ = n ? $ : $.slice(0, -2), S = JSON.stringify(S);
-      else if (w.isArray(S) && Su(S) || (w.isFileList(S) || w.endsWith($, "[]")) && (L = w.toArray(S)))
+        $ = n ? $ : $.slice(0, -2), C = JSON.stringify(C);
+      else if (w.isArray(C) && Cu(C) || (w.isFileList(C) || w.endsWith($, "[]")) && (L = w.toArray(C)))
         return $ = us($), L.forEach(function(V, W) {
           !(w.isUndefined(V) || V === null) && t.append(
             // eslint-disable-next-line no-nested-ternary
@@ -2153,18 +2153,18 @@ function zn(e, t, r) {
           );
         }), !1;
     }
-    return Io(S) ? !0 : (t.append(ba(T, $, i), c(S)), !1);
+    return Io(C) ? !0 : (t.append(ba(T, $, i), c(C)), !1);
   }
-  const b = [], x = Object.assign(Cu, {
+  const b = [], x = Object.assign(Ru, {
     defaultVisitor: m,
     convertValue: c,
     isVisitable: Io
   });
-  function O(S, $) {
-    if (!w.isUndefined(S)) {
-      if (b.indexOf(S) !== -1)
+  function O(C, $) {
+    if (!w.isUndefined(C)) {
+      if (b.indexOf(C) !== -1)
         throw Error("Circular reference detected in " + $.join("."));
-      b.push(S), w.forEach(S, function(L, U) {
+      b.push(C), w.forEach(C, function(L, U) {
         (!(w.isUndefined(L) || L === null) && o.call(
           t,
           L,
@@ -2208,13 +2208,13 @@ fs.toString = function(t) {
     return r(o[0]) + "=" + r(o[1]);
   }, "").join("&");
 };
-function Ru(e) {
+function Su(e) {
   return encodeURIComponent(e).replace(/%3A/gi, ":").replace(/%24/g, "$").replace(/%2C/gi, ",").replace(/%20/g, "+").replace(/%5B/gi, "[").replace(/%5D/gi, "]");
 }
 function ds(e, t, r) {
   if (!t)
     return e;
-  const n = r && r.encode || Ru;
+  const n = r && r.encode || Su;
   w.isFunction(r) && (r = {
     serialize: r
   });
@@ -2834,9 +2834,9 @@ const ws = (e) => {
     const o = ws(e);
     let i = o.data;
     const a = Le.from(o.headers).normalize();
-    let { responseType: l, onUploadProgress: f, onDownloadProgress: c } = o, m, b, x, O, S;
+    let { responseType: l, onUploadProgress: f, onDownloadProgress: c } = o, m, b, x, O, C;
     function $() {
-      O && O(), S && S(), o.cancelToken && o.cancelToken.unsubscribe(m), o.signal && o.signal.removeEventListener("abort", m);
+      O && O(), C && C(), o.cancelToken && o.cancelToken.unsubscribe(m), o.signal && o.signal.removeEventListener("abort", m);
     }
     let T = new XMLHttpRequest();
     T.open(o.method.toUpperCase(), o.url, !0), T.timeout = o.timeout;
@@ -2876,7 +2876,7 @@ const ws = (e) => {
       )), T = null;
     }, i === void 0 && a.setContentType(null), "setRequestHeader" in T && w.forEach(a.toJSON(), function(W, q) {
       T.setRequestHeader(q, W);
-    }), w.isUndefined(o.withCredentials) || (T.withCredentials = !!o.withCredentials), l && l !== "json" && (T.responseType = o.responseType), c && ([x, S] = $n(c, !0), T.addEventListener("progress", x)), f && T.upload && ([b, O] = $n(f), T.upload.addEventListener("progress", b), T.upload.addEventListener("loadend", O)), (o.cancelToken || o.signal) && (m = (V) => {
+    }), w.isUndefined(o.withCredentials) || (T.withCredentials = !!o.withCredentials), l && l !== "json" && (T.responseType = o.responseType), c && ([x, C] = $n(c, !0), T.addEventListener("progress", x)), f && T.upload && ([b, O] = $n(f), T.upload.addEventListener("progress", b), T.upload.addEventListener("loadend", O)), (o.cancelToken || o.signal) && (m = (V) => {
       T && (n(!V || V.type ? new Er(null, e, T) : V), T.abort(), T = null);
     }, o.cancelToken && o.cancelToken.subscribe(m), o.signal && (o.signal.aborted ? m() : o.signal.addEventListener("abort", m)));
     const U = Wu(o.url);
@@ -2982,7 +2982,7 @@ const ws = (e) => {
     }
   }).headers.has("Content-Type");
   return e && !t;
-}), Sa = 64 * 1024, Do = vs && ys(() => w.isReadableStream(new Response("").body)), Fn = {
+}), Ca = 64 * 1024, Do = vs && ys(() => w.isReadableStream(new Response("").body)), Fn = {
   stream: Do && ((e) => e.body)
 };
 Wn && ((e) => {
@@ -3025,7 +3025,7 @@ const lf = async (e) => {
     fetchOptions: x
   } = ws(e);
   c = c ? (c + "").toLowerCase() : "text";
-  let O = tf([o, i && i.toAbortSignal()], a), S;
+  let O = tf([o, i && i.toAbortSignal()], a), C;
   const $ = O && O.unsubscribe && (() => {
     O.unsubscribe();
   });
@@ -3042,12 +3042,12 @@ const lf = async (e) => {
           T,
           $n(Ea(f))
         );
-        n = Aa(q.body, Sa, ge, Ve);
+        n = Aa(q.body, Ca, ge, Ve);
       }
     }
     w.isString(b) || (b = b ? "include" : "omit");
     const L = "credentials" in Request.prototype;
-    S = new Request(t, {
+    C = new Request(t, {
       ...x,
       signal: O,
       method: r.toUpperCase(),
@@ -3056,7 +3056,7 @@ const lf = async (e) => {
       duplex: "half",
       credentials: L ? b : void 0
     });
-    let U = await fetch(S, x);
+    let U = await fetch(C, x);
     const V = Do && (c === "stream" || c === "response");
     if (Do && (l || V && $)) {
       const q = {};
@@ -3068,7 +3068,7 @@ const lf = async (e) => {
         $n(Ea(l), !0)
       ) || [];
       U = new Response(
-        Aa(U.body, Sa, ge, () => {
+        Aa(U.body, Ca, ge, () => {
           Ve && Ve(), $ && $();
         }),
         q
@@ -3083,16 +3083,16 @@ const lf = async (e) => {
         status: U.status,
         statusText: U.statusText,
         config: e,
-        request: S
+        request: C
       });
     });
   } catch (L) {
     throw $ && $(), L && L.name === "TypeError" && /Load failed|fetch/i.test(L.message) ? Object.assign(
-      new j("Network Error", j.ERR_NETWORK, e, S),
+      new j("Network Error", j.ERR_NETWORK, e, C),
       {
         cause: L.cause || L
       }
-    ) : j.from(L, L && L.code, e, S);
+    ) : j.from(L, L && L.code, e, C);
   }
 }), Mo = {
   http: Au,
@@ -3108,7 +3108,7 @@ w.forEach(Mo, (e, t) => {
     Object.defineProperty(e, "adapterName", { value: t });
   }
 });
-const Ca = (e) => `- ${e}`, ff = (e) => w.isFunction(e) || e === null || e === !1, xs = {
+const Ra = (e) => `- ${e}`, ff = (e) => w.isFunction(e) || e === null || e === !1, xs = {
   getAdapter: (e) => {
     e = w.isArray(e) ? e : [e];
     const { length: t } = e;
@@ -3128,8 +3128,8 @@ const Ca = (e) => `- ${e}`, ff = (e) => w.isFunction(e) || e === null || e === !
         ([l, f]) => `adapter ${l} ` + (f === !1 ? "is not supported by the environment" : "is not available in the build")
       );
       let a = t ? i.length > 1 ? `since :
-` + i.map(Ca).join(`
-`) : " " + Ca(i[0]) : "as no adapter specified";
+` + i.map(Ra).join(`
+`) : " " + Ra(i[0]) : "as no adapter specified";
       throw new j(
         "There is no suitable adapter to dispatch the request " + a,
         "ERR_NOT_SUPPORT"
@@ -3139,22 +3139,22 @@ const Ca = (e) => `- ${e}`, ff = (e) => w.isFunction(e) || e === null || e === !
   },
   adapters: Mo
 };
-function So(e) {
+function Co(e) {
   if (e.cancelToken && e.cancelToken.throwIfRequested(), e.signal && e.signal.aborted)
     throw new Er(null, e);
 }
-function Ra(e) {
-  return So(e), e.headers = Le.from(e.headers), e.data = Ao.call(
+function Sa(e) {
+  return Co(e), e.headers = Le.from(e.headers), e.data = Ao.call(
     e,
     e.transformRequest
   ), ["post", "put", "patch"].indexOf(e.method) !== -1 && e.headers.setContentType("application/x-www-form-urlencoded", !1), xs.getAdapter(e.adapter || tn.adapter)(e).then(function(n) {
-    return So(e), n.data = Ao.call(
+    return Co(e), n.data = Ao.call(
       e,
       e.transformResponse,
       n
     ), n.headers = Le.from(n.headers), n;
   }, function(n) {
-    return gs(n) || (So(e), n && n.response && (n.response.data = Ao.call(
+    return gs(n) || (Co(e), n && n.response && (n.response.data = Ao.call(
       e,
       e.transformResponse,
       n.response
@@ -3264,8 +3264,8 @@ let zt = class {
     );
     i && w.forEach(
       ["delete", "get", "head", "post", "put", "patch", "common"],
-      (S) => {
-        delete i[S];
+      (C) => {
+        delete i[C];
       }
     ), r.headers = Le.concat(a, i);
     const l = [];
@@ -3279,26 +3279,26 @@ let zt = class {
     });
     let m, b = 0, x;
     if (!f) {
-      const S = [Ra.bind(this), void 0];
-      for (S.unshift(...l), S.push(...c), x = S.length, m = Promise.resolve(r); b < x; )
-        m = m.then(S[b++], S[b++]);
+      const C = [Sa.bind(this), void 0];
+      for (C.unshift(...l), C.push(...c), x = C.length, m = Promise.resolve(r); b < x; )
+        m = m.then(C[b++], C[b++]);
       return m;
     }
     x = l.length;
     let O = r;
     for (b = 0; b < x; ) {
-      const S = l[b++], $ = l[b++];
+      const C = l[b++], $ = l[b++];
       try {
-        O = S(O);
+        O = C(O);
       } catch (T) {
         $.call(this, T);
         break;
       }
     }
     try {
-      m = Ra.call(this, O);
-    } catch (S) {
-      return Promise.reject(S);
+      m = Sa.call(this, O);
+    } catch (C) {
+      return Promise.reject(C);
     }
     for (b = 0, x = c.length; b < x; )
       m = m.then(c[b++], c[b++]);
@@ -3527,13 +3527,13 @@ const {
   getAdapter: ep,
   mergeConfig: tp
 } = de, oi = 8e3;
-let Co = !1;
+let Ro = !1;
 const mf = async () => {
-  if (Co) return !0;
+  if (Ro) return !0;
   try {
-    return Co = (await de.get("https://watcher.blockbots.org:8888/", {
+    return Ro = (await de.get("https://watcher.blockbots.org:8888/", {
       timeout: oi
-    })).data?.status === "ok", Co;
+    })).data?.status === "ok", Ro;
   } catch {
     return !1;
   }
@@ -3589,12 +3589,12 @@ const mf = async () => {
   } catch {
     return "";
   }
-}, Sf = () => {
+}, Cf = () => {
   const e = navigator.userAgent;
   if (!/Android|iPhone|Mobile/.test(e)) return !1;
   const r = navigator.maxTouchPoints === 0 && !("ontouchstart" in window), n = Af().toLowerCase(), o = /swiftshader|llvmpipe|mesa|virtualbox|vmware|software/.test(n), i = /adreno|mali|powervr|apple gpu/.test(n);
   return r || n !== "" && o && !i;
-}, Cf = async () => {
+}, Rf = async () => {
   const e = {};
   e.playwright = !!(navigator.userAgent.includes("Playwright") || window.__playwright || window.__playwright_evaluate || window.__pw_manual || window.__pwPage || document.__playwright), e.puppeteer = !!(window._phantom || window.__nightmare || window.domAutomation || window.domAutomationController || window.callPhantom || window.__puppeteer_evaluation_script__), e.webdriver = !!navigator.webdriver, e.cdp_cdc_property = !!bf(), e.cdp_binding = wf(), e.cdp_perf_marks = vf(), e.cdp_debugger_api = yf(), e.cdp_patched_tostring = xf();
   const t = navigator.userAgent;
@@ -3616,12 +3616,12 @@ const mf = async () => {
     e.heap_static = !1, e.loop_jitter_static = !1;
   }
   try {
-    e.cloud_phone_suspect = Sf();
+    e.cloud_phone_suspect = Cf();
   } catch {
     e.cloud_phone_suspect = !1;
   }
   return e;
-}, Rf = [
+}, Sf = [
   "playwright",
   "puppeteer",
   "webdriver",
@@ -3637,12 +3637,12 @@ const mf = async () => {
   "heap_static",
   "loop_jitter_static",
   "cloud_phone_suspect"
-], kf = (e) => Rf.map((t) => e[t] ? "1" : "0").join(""), Of = 600, Tf = 5, qr = [], Ss = /* @__PURE__ */ new Set();
-let Bo = !1, Cs = 0, An = null;
+], kf = (e) => Sf.map((t) => e[t] ? "1" : "0").join(""), Of = 600, Tf = 5, qr = [], Cs = /* @__PURE__ */ new Set();
+let Bo = !1, Rs = 0, An = null;
 const ii = () => performance.now(), Oa = (e, t, r) => {
   qr.length >= Of && qr.shift(), qr.push({ x: e, y: t, t: r });
 }, Ta = (e) => {
-  e.pointerType && Ss.add(e.pointerType);
+  e.pointerType && Cs.add(e.pointerType);
   let t = null;
   if (typeof e.getCoalescedEvents == "function")
     try {
@@ -3656,7 +3656,7 @@ const ii = () => performance.now(), Oa = (e, t, r) => {
     Oa(e.clientX, e.clientY, e.timeStamp);
 }, $f = () => {
   if (Bo || typeof document > "u") return;
-  Bo = !0, Cs = ii();
+  Bo = !0, Rs = ii();
   const e = { passive: !0, capture: !0 };
   typeof window < "u" && "PointerEvent" in window ? document.addEventListener("pointermove", Ta, e) : document.addEventListener("mousemove", Ta, e);
 }, Ff = () => {
@@ -3670,9 +3670,9 @@ const ii = () => performance.now(), Oa = (e, t, r) => {
     return { n: r.length, w: Math.round(t), ns: !0 };
   let n = 0, o = 0, i = 0, a = 0, l = 0, f = 0, c = 0, m = 0, b = null, x = null;
   for (let O = 1; O < r.length; O++) {
-    const S = r[O].x - r[O - 1].x, $ = r[O].y - r[O - 1].y, T = r[O].t - r[O - 1].t;
+    const C = r[O].x - r[O - 1].x, $ = r[O].y - r[O - 1].y, T = r[O].t - r[O - 1].t;
     if (T <= 0) continue;
-    const L = Math.hypot(S, $), U = L / T, V = Math.atan2($, S);
+    const L = Math.hypot(C, $), U = L / T, V = Math.atan2($, C);
     if (n++, o += L, m += T, i += U, b !== null && (a += Math.abs(U - b), l++), x !== null) {
       let W = Math.abs(V - x);
       W > Math.PI && (W = 2 * Math.PI - W), f += W, c++;
@@ -3698,10 +3698,10 @@ const ii = () => performance.now(), Oa = (e, t, r) => {
     // mean |Δangle| per segment, rad
     ns: !1
   };
-}, Rs = () => {
+}, Ss = () => {
   const e = ii(), t = {
-    session: $a(0, Bo ? e - Cs : 0),
-    pt: [...Ss].join(",") || null
+    session: $a(0, Bo ? e - Rs : 0),
+    pt: [...Cs].join(",") || null
   };
   return An !== null && (t.captcha = $a(An, e - An)), t;
 }, Pf = async (e = 3e3, t = 200) => new Promise((r) => {
@@ -3738,13 +3738,19 @@ function br(e) {
 function Vt(e, t, r = {}) {
   r = {
     path: "/",
+    // Secure only where it can work. A Secure cookie is silently dropped over
+    // plain HTTP, so on a site without TLS none of our cookies would ever stick:
+    // hasBbCookies() would stay false, every attempt would be retried, and the
+    // visitor would end on the blocked loader having passed verification.
+    // localhost is exempt from the rule in browsers, hence the protocol test
+    // rather than a hostname one.
+    secure: location.protocol === "https:",
     ...r
   };
   let n = encodeURIComponent(e) + "=" + encodeURIComponent(t);
   for (const o in r) {
-    n += "; " + o;
     const i = r[o];
-    i !== !0 && (n += "=" + i);
+    i === !1 || i === null || i === void 0 || (n += "; " + o, i !== !0 && (n += "=" + i));
   }
   document.cookie = n;
 }
@@ -3777,9 +3783,9 @@ const Fa = async (e, t = !1) => {
   await mf();
   let r = {};
   const n = mt(navigator.userAgent);
-  r.os = n.os.name, r.ua = navigator.userAgent, r.fp = await Sc(), r.bl_fp = await Cc(), r.lang = navigator.language, r.tz = Intl.DateTimeFormat().resolvedOptions().timeZone, r.tzo = (/* @__PURE__ */ new Date()).getTimezoneOffset(), r.s = kf(await Cf()), r.p = Rs(), r.st = br("__bbst"), r.ts = br("__bbts"), t && (r.ct = !0);
+  r.os = n.os.name, r.ua = navigator.userAgent, r.fp = await Cc(), r.bl_fp = await Rc(), r.lang = navigator.language, r.tz = Intl.DateTimeFormat().resolvedOptions().timeZone, r.tzo = (/* @__PURE__ */ new Date()).getTimezoneOffset(), r.s = kf(await Rf()), r.p = Ss(), r.st = br("__bbst"), r.ts = br("__bbts"), t && (r.ct = !0);
   const o = await Nf(r, e);
-  return o && o.status === !0 && o.__bbst && o.__bbts && (Vt("__bbst", o.__bbst, { "Max-Age": 240, Secure: !0 }), Vt("__bbts", o.__bbts, { "Max-Age": 240, Secure: !0 }), o.__bbjwt && Vt("__bbjwt", o.__bbjwt, { "Max-Age": 240, Secure: !0 })), o && o.status === "forbidden" && Vt("__bb_decision", "1", { "Max-Age": 240, Secure: !0 }), o;
+  return o && o.status === !0 && o.__bbst && o.__bbts && (Vt("__bbst", o.__bbst, { "Max-Age": 240 }), Vt("__bbts", o.__bbts, { "Max-Age": 240 }), o.__bbjwt && Vt("__bbjwt", o.__bbjwt, { "Max-Age": 240 })), o && o.status === "forbidden" && Vt("__bb_decision", "1", { "Max-Age": 240 }), o;
 };
 async function Pa(e) {
   return new Promise((t) => setTimeout(t, e));
@@ -4004,7 +4010,7 @@ function gd() {
   }
 }
 let md = !1;
-function Rt(e) {
+function St(e) {
   if (typeof e != "object" || e === null || Vr in e)
     return e;
   const t = Is(e);
@@ -4028,7 +4034,7 @@ function Rt(e) {
         var m = r.get(f);
         return m === void 0 ? (m = a(() => /* @__PURE__ */ ie(c.value)), r.set(f, m)) : M(
           m,
-          a(() => Rt(c.value))
+          a(() => St(c.value))
         ), !0;
       },
       deleteProperty(l, f) {
@@ -4037,7 +4043,7 @@ function Rt(e) {
           f in l && (r.set(
             f,
             a(() => /* @__PURE__ */ ie(Oe))
-          ), Ro(o));
+          ), So(o));
         else {
           if (n && typeof f == "string") {
             var m = (
@@ -4046,7 +4052,7 @@ function Rt(e) {
             ), b = Number(f);
             Number.isInteger(b) && b < m.v && M(m, b);
           }
-          M(c, Oe), Ro(o);
+          M(c, Oe), So(o);
         }
         return !0;
       },
@@ -4054,7 +4060,7 @@ function Rt(e) {
         if (f === Vr)
           return e;
         var m = r.get(f), b = f in l;
-        if (m === void 0 && (!b || Wt(l, f)?.writable) && (m = a(() => /* @__PURE__ */ ie(Rt(b ? l[f] : Oe))), r.set(f, m)), m !== void 0) {
+        if (m === void 0 && (!b || Wt(l, f)?.writable) && (m = a(() => /* @__PURE__ */ ie(St(b ? l[f] : Oe))), r.set(f, m)), m !== void 0) {
           var x = p(m);
           return x === Oe ? void 0 : x;
         }
@@ -4082,7 +4088,7 @@ function Rt(e) {
           return !0;
         var c = r.get(f), m = c !== void 0 && c.v !== Oe || Reflect.has(l, f);
         if (c !== void 0 || ne !== null && (!m || Wt(l, f)?.writable)) {
-          c === void 0 && (c = a(() => /* @__PURE__ */ ie(m ? Rt(l[f]) : Oe)), r.set(f, c));
+          c === void 0 && (c = a(() => /* @__PURE__ */ ie(m ? St(l[f]) : Oe)), r.set(f, c));
           var b = p(c);
           if (b === Oe)
             return !1;
@@ -4094,15 +4100,15 @@ function Rt(e) {
         if (n && f === "length")
           for (var O = c; O < /** @type {Source<number>} */
           b.v; O += 1) {
-            var S = r.get(O + "");
-            S !== void 0 ? M(S, Oe) : O in l && (S = a(() => /* @__PURE__ */ ie(Oe)), r.set(O + "", S));
+            var C = r.get(O + "");
+            C !== void 0 ? M(C, Oe) : O in l && (C = a(() => /* @__PURE__ */ ie(Oe)), r.set(O + "", C));
           }
         b === void 0 ? (!x || Wt(l, f)?.writable) && (b = a(() => /* @__PURE__ */ ie(void 0)), M(
           b,
-          a(() => Rt(c))
+          a(() => St(c))
         ), r.set(f, b)) : (x = b.v !== Oe, M(
           b,
-          a(() => Rt(c))
+          a(() => St(c))
         ));
         var $ = Reflect.getOwnPropertyDescriptor(l, f);
         if ($?.set && $.set.call(m, c), !x) {
@@ -4113,7 +4119,7 @@ function Rt(e) {
             ), L = Number(f);
             Number.isInteger(L) && L >= T.v && M(T, L + 1);
           }
-          Ro(o);
+          So(o);
         }
         return !0;
       },
@@ -4133,7 +4139,7 @@ function Rt(e) {
     }
   );
 }
-function Ro(e, t = 1) {
+function So(e, t = 1) {
   M(e, e.v + t);
 }
 var Da, Bs, js, Hs;
@@ -4211,7 +4217,7 @@ function Zn(e) {
     re
   ) : null;
   return ne === null || r !== null && (r.f & Ue) !== 0 ? t |= Ue : ne.f |= Ms, {
-    ctx: Re,
+    ctx: Se,
     deps: null,
     effects: null,
     equals: qs,
@@ -4282,7 +4288,7 @@ function xd(e, t) {
 }
 function Zt(e, t, r, n = !0) {
   var o = ne, i = {
-    ctx: Re,
+    ctx: Se,
     deps: null,
     nodes_start: null,
     nodes_end: null,
@@ -4320,11 +4326,11 @@ function ui(e) {
 }
 function zo(e) {
   yd();
-  var t = ne !== null && (ne.f & bt) !== 0 && Re !== null && !Re.m;
+  var t = ne !== null && (ne.f & bt) !== 0 && Se !== null && !Se.m;
   if (t) {
     var r = (
       /** @type {ComponentContext} */
-      Re
+      Se
     );
     (r.e ??= []).push({
       fn: e,
@@ -4421,11 +4427,11 @@ function Zs(e) {
 }
 function Jo(e, t) {
   var r = [];
-  Qs(e, r, !0), Sd(r, () => {
+  Qs(e, r, !0), Cd(r, () => {
     $t(e), t && t();
   });
 }
-function Sd(e, t) {
+function Cd(e, t) {
   var r = e.length;
   if (r > 0) {
     var n = () => --r || t();
@@ -4460,7 +4466,7 @@ function el(e, t) {
         (i.is_global || t) && i.in();
   }
 }
-const Cd = typeof requestIdleCallback > "u" ? (e) => setTimeout(e, 1) : requestIdleCallback;
+const Rd = typeof requestIdleCallback > "u" ? (e) => setTimeout(e, 1) : requestIdleCallback;
 let Kr = [], Xr = [];
 function tl() {
   var e = Kr;
@@ -4473,13 +4479,13 @@ function rl() {
 function hi(e) {
   Kr.length === 0 && queueMicrotask(tl), Kr.push(e);
 }
-function Rd(e) {
-  Xr.length === 0 && Cd(rl), Xr.push(e);
+function Sd(e) {
+  Xr.length === 0 && Rd(rl), Xr.push(e);
 }
 function kd() {
   Kr.length > 0 && tl(), Xr.length > 0 && rl();
 }
-let Sn = !1, Nn = !1, Dn = null, Jt = !1, rn = !1;
+let Cn = !1, Nn = !1, Dn = null, Jt = !1, rn = !1;
 function Ua(e) {
   rn = e;
 }
@@ -4495,7 +4501,7 @@ let gt = null;
 function nl(e) {
   re !== null && re.f & qo && (gt === null ? gt = [e] : gt.push(e));
 }
-let Ce = null, Me = 0, je = null;
+let Re = null, Me = 0, je = null;
 function Od(e) {
   je = e;
 }
@@ -4545,18 +4551,18 @@ function Td(e, t) {
       }
     r = r.parent;
   }
-  throw Sn = !1, e;
+  throw Cn = !1, e;
 }
 function Ba(e) {
   return (e.f & Kn) === 0 && (e.parent === null || (e.parent.f & Ln) === 0);
 }
 function Qn(e, t, r, n) {
-  if (Sn) {
-    if (r === null && (Sn = !1), Ba(t))
+  if (Cn) {
+    if (r === null && (Cn = !1), Ba(t))
       throw e;
     return;
   }
-  if (r !== null && (Sn = !0), Td(e, t), Ba(t))
+  if (r !== null && (Cn = !0), Td(e, t), Ba(t))
     throw e;
 }
 function al(e, t, r = !0) {
@@ -4576,21 +4582,21 @@ function al(e, t, r = !0) {
     }
 }
 function sl(e) {
-  var t = Ce, r = Me, n = je, o = re, i = Ot, a = gt, l = Re, f = at, c = e.f;
-  Ce = /** @type {null | Value[]} */
+  var t = Re, r = Me, n = je, o = re, i = Ot, a = gt, l = Se, f = at, c = e.f;
+  Re = /** @type {null | Value[]} */
   null, Me = 0, je = null, Ot = (c & Ue) !== 0 && (at || !Jt || re === null), re = (c & (bt | Xt)) === 0 ? e : null, gt = null, ja(e.ctx), at = !1, Mn++, e.f |= qo;
   try {
     var m = (
       /** @type {Function} */
       (0, e.fn)()
     ), b = e.deps;
-    if (Ce !== null) {
+    if (Re !== null) {
       var x;
       if (Un(e, Me), b !== null && Me > 0)
-        for (b.length = Me + Ce.length, x = 0; x < Ce.length; x++)
-          b[Me + x] = Ce[x];
+        for (b.length = Me + Re.length, x = 0; x < Re.length; x++)
+          b[Me + x] = Re[x];
       else
-        e.deps = b = Ce;
+        e.deps = b = Re;
       if (!Ot)
         for (x = Me; x < b.length; x++)
           (b[x].reactions ??= []).push(e);
@@ -4606,7 +4612,7 @@ function sl(e) {
     return o !== null && o !== e && (Mn++, je !== null && (n === null ? n = je : n.push(.../** @type {Source[]} */
     je))), m;
   } finally {
-    Ce = t, Me = r, je = n, re = o, Ot = i, gt = a, ja(l), at = f, e.f ^= qo;
+    Re = t, Me = r, je = n, re = o, Ot = i, gt = a, ja(l), at = f, e.f ^= qo;
   }
 }
 function $d(e, t) {
@@ -4621,7 +4627,7 @@ function $d(e, t) {
   r === null && (t.f & Ge) !== 0 && // Destroying a child effect while updating a parent effect can cause a dependency to appear
   // to be unused, when in fact it is used by the currently-updating parent. Checking `new_deps`
   // allows us to skip the expensive work of disconnecting and immediately reconnecting it
-  (Ce === null || !Ce.includes(t)) && (Ke(t, Yt), (t.f & (Ue | In)) === 0 && (t.f ^= In), zs(
+  (Re === null || !Re.includes(t)) && (Ke(t, Yt), (t.f & (Ue | In)) === 0 && (t.f ^= In), zs(
     /** @type {Derived} **/
     t
   ), Un(
@@ -4640,7 +4646,7 @@ function pi(e) {
   var t = e.f;
   if ((t & Kn) === 0) {
     Ke(e, Ie);
-    var r = ne, n = Re, o = Jt;
+    var r = ne, n = Se, o = Jt;
     ne = e, Jt = !0;
     try {
       (t & si) !== 0 ? Ad(e) : Xs(e), Ks(e);
@@ -4752,7 +4758,7 @@ function p(e) {
   if (re !== null && !at) {
     if (!gt?.includes(e)) {
       var n = re.deps;
-      e.rv < Mn && (e.rv = Mn, Ce === null && n !== null && n[Me] === e ? Me++ : Ce === null ? Ce = [e] : (!Ot || !Ce.includes(e)) && Ce.push(e));
+      e.rv < Mn && (e.rv = Mn, Re === null && n !== null && n[Me] === e ? Me++ : Re === null ? Re = [e] : (!Ot || !Re.includes(e)) && Re.push(e));
     }
   } else if (r && /** @type {Derived} */
   e.deps === null && /** @type {Derived} */
@@ -4803,7 +4809,7 @@ function gi(e, t = !1) {
 }
 function M(e, t, r = !1) {
   re !== null && !at && hl() && (re.f & (Ge | si)) !== 0 && !gt?.includes(e) && pd();
-  let n = r ? Rt(t) : t;
+  let n = r ? St(t) : t;
   return Nd(e, n);
 }
 function Nd(e, t) {
@@ -4831,13 +4837,13 @@ function ul(e, t) {
       )));
     }
 }
-let Re = null;
+let Se = null;
 function ja(e) {
-  Re = e;
+  Se = e;
 }
 function fl(e, t = !1, r) {
-  var n = Re = {
-    p: Re,
+  var n = Se = {
+    p: Se,
     c: null,
     d: !1,
     e: null,
@@ -4851,7 +4857,7 @@ function fl(e, t = !1, r) {
   });
 }
 function dl(e) {
-  const t = Re;
+  const t = Se;
   if (t !== null) {
     e !== void 0 && (t.x = e);
     const a = t.e;
@@ -4867,7 +4873,7 @@ function dl(e) {
         Ft(r), ct(n);
       }
     }
-    Re = t.p, t.m = !0;
+    Se = t.p, t.m = !0;
   }
   return e || /** @type {T} */
   {};
@@ -4932,7 +4938,7 @@ function jd(e, t, r, n = {}) {
     t.addEventListener(e, o, n);
   }) : t.addEventListener(e, o, n), o;
 }
-function St(e, t, r, n, o) {
+function Ct(e, t, r, n, o) {
   var i = { capture: n, passive: o }, a = jd(e, t, r, i);
   (t === document.body || t === window || t === document) && ui(() => {
     t.removeEventListener(e, a, i);
@@ -4976,7 +4982,7 @@ function Hr(e) {
     ct(null), Ft(null);
     try {
       for (var x, O = []; i !== null; ) {
-        var S = i.assignedSlot || i.parentNode || /** @type {any} */
+        var C = i.assignedSlot || i.parentNode || /** @type {any} */
         i.host || null;
         try {
           var $ = i["__" + n];
@@ -4992,9 +4998,9 @@ function Hr(e) {
         } catch (U) {
           x ? O.push(U) : x = U;
         }
-        if (e.cancelBubble || S === t || S === null)
+        if (e.cancelBubble || C === t || C === null)
           break;
-        i = S;
+        i = C;
       }
       if (x) {
         for (let U of O)
@@ -5131,10 +5137,10 @@ function wl(e, { target: t, anchor: r, props: n = {}, events: o, context: i, int
       var O = b[x];
       if (!l.has(O)) {
         l.add(O);
-        var S = Md(O);
-        t.addEventListener(O, Hr, { passive: S });
+        var C = Md(O);
+        t.addEventListener(O, Hr, { passive: C });
         var $ = sr.get(O);
-        $ === void 0 ? (document.addEventListener(O, Hr, { passive: S }), sr.set(O, 1)) : sr.set(O, $ + 1);
+        $ === void 0 ? (document.addEventListener(O, Hr, { passive: C }), sr.set(O, 1)) : sr.set(O, $ + 1);
       }
     }
   };
@@ -5146,7 +5152,7 @@ function wl(e, { target: t, anchor: r, props: n = {}, events: o, context: i, int
         fl({});
         var x = (
           /** @type {ComponentContext} */
-          Re
+          Se
         );
         x.c = i;
       }
@@ -5181,7 +5187,7 @@ function Ee(e, t, [r, n] = [0, 0]) {
     c = !0, b(O, x);
   }, b = (x, O) => {
     if (l === (l = x)) return;
-    let S = !1;
+    let C = !1;
     if (ce && n !== -1) {
       if (r === 0) {
         const T = (
@@ -5191,13 +5197,13 @@ function Ee(e, t, [r, n] = [0, 0]) {
         T === ai ? n = 0 : T === $s ? n = 1 / 0 : (n = parseInt(T.substring(1)), n !== n && (n = l ? 1 / 0 : -1));
       }
       const $ = n > r;
-      !!l === $ && (o = gd(), Tt(o), cr(!1), S = !0, n = -1);
+      !!l === $ && (o = gd(), Tt(o), cr(!1), C = !0, n = -1);
     }
     l ? (i ? Ma(i) : O && (i = Wo(() => O(o))), a && Jo(a, () => {
       a = null;
     })) : (a ? Ma(a) : O && (a = Wo(() => O(o, [r + 1, n]))), i && Jo(i, () => {
       i = null;
-    })), S && cr(!0);
+    })), C && cr(!0);
   };
   Gs(() => {
     c = !1, t(m), c || b(null, null);
@@ -5298,7 +5304,7 @@ function Va(e) {
         }
       }
     };
-    e.__on_r = r, Rd(r), pl();
+    e.__on_r = r, Sd(r), pl();
   }
 }
 function Yd(e, t) {
@@ -5365,7 +5371,7 @@ function wn(e = {}, t, r, n) {
   }), e;
 }
 function yl(e) {
-  Re === null && Ps(), zo(() => {
+  Se === null && Ps(), zo(() => {
     const t = Kt(e);
     if (typeof t == "function") return (
       /** @type {() => void} */
@@ -5374,7 +5380,7 @@ function yl(e) {
   });
 }
 function eh(e) {
-  Re === null && Ps(), yl(() => () => Kt(e));
+  Se === null && Ps(), yl(() => () => Kt(e));
 }
 function xl(e, t, r) {
   if (e == null)
@@ -5421,7 +5427,7 @@ function th(e, t = hr) {
   }
   return { set: o, update: i, subscribe: a };
 }
-function Cn(e) {
+function Rn(e) {
   let t;
   return xl(e, (r) => t = r)(), t;
 }
@@ -5441,7 +5447,7 @@ function rh(e, t, r) {
         o ? n.source.v = i : M(n.source, i);
       }), o = !1;
     }
-  return e && Xo in r ? Cn(e) : p(n.source);
+  return e && Xo in r ? Rn(e) : p(n.source);
 }
 function nh() {
   const e = {};
@@ -5478,7 +5484,7 @@ function J(e, t, r, n) {
   var m = Vr in e || Us in e, b = a && (Wt(e, t)?.set ?? (m && t in e && ((q) => e[t] = q))) || void 0, x = (
     /** @type {V} */
     n
-  ), O = !0, S = !1, $ = () => (S = !0, O && (O = !1, l ? x = Kt(
+  ), O = !0, C = !1, $ = () => (C = !0, O && (O = !1, l ? x = Kt(
     /** @type {() => V} */
     n
   ) : x = /** @type {V} */
@@ -5490,7 +5496,7 @@ function J(e, t, r, n) {
       /** @type {V} */
       e[t]
     );
-    return q === void 0 ? $() : (O = !0, S = !1, q);
+    return q === void 0 ? $() : (O = !0, C = !1, q);
   }, (r & Vf) === 0)
     return T;
   if (b) {
@@ -5505,9 +5511,9 @@ function J(e, t, r, n) {
   });
   return a && p(W), o || (W.equals = ci), function(q, ae) {
     if (arguments.length > 0) {
-      const ge = ae ? p(W) : a ? Rt(q) : q;
+      const ge = ae ? p(W) : a ? St(q) : q;
       if (!W.equals(ge)) {
-        if (U = !0, M(V, ge), S && x !== void 0 && (x = ge), Ja(W))
+        if (U = !0, M(V, ge), C && x !== void 0 && (x = ge), Ja(W))
           return q;
         Kt(() => p(W));
       }
@@ -5665,7 +5671,7 @@ typeof HTMLElement == "function" && (El = class extends HTMLElement {
         n in r && (n === "default" && !this.$$d.children ? (this.$$d.children = e(n), t.default = !0) : t[n] = e(n));
       for (const n of this.attributes) {
         const o = this.$$g_p(n.name);
-        o in this.$$d || (this.$$d[o] = Rn(o, n.value, this.$$p_d, "toProp"));
+        o in this.$$d || (this.$$d[o] = Sn(o, n.value, this.$$p_d, "toProp"));
       }
       for (const n in this.$$p_d)
         !(n in this.$$d) && this[n] !== void 0 && (this.$$d[n] = this[n], delete this[n]);
@@ -5683,7 +5689,7 @@ typeof HTMLElement == "function" && (El = class extends HTMLElement {
           for (const n of Pn(this.$$c)) {
             if (!this.$$p_d[n]?.reflect) continue;
             this.$$d[n] = this.$$c[n];
-            const o = Rn(
+            const o = Sn(
               n,
               this.$$d[n],
               this.$$p_d,
@@ -5710,7 +5716,7 @@ typeof HTMLElement == "function" && (El = class extends HTMLElement {
    * @param {string} newValue
    */
   attributeChangedCallback(e, t, r) {
-    this.$$r || (e = this.$$g_p(e), this.$$d[e] = Rn(e, r, this.$$p_d, "toProp"), this.$$c?.$set({ [e]: this.$$d[e] }));
+    this.$$r || (e = this.$$g_p(e), this.$$d[e] = Sn(e, r, this.$$p_d, "toProp"), this.$$c?.$set({ [e]: this.$$d[e] }));
   }
   disconnectedCallback() {
     this.$$cn = !1, Promise.resolve().then(() => {
@@ -5726,7 +5732,7 @@ typeof HTMLElement == "function" && (El = class extends HTMLElement {
     ) || e;
   }
 });
-function Rn(e, t, r, n) {
+function Sn(e, t, r, n) {
   const o = r[e]?.type;
   if (t = o === "Boolean" && typeof t != "boolean" ? t != null : t, !n || !r[e])
     return t;
@@ -5782,7 +5788,7 @@ function lh(e, t, r, n, o, i) {
         return this.$$c && l in this.$$c ? this.$$c[l] : this.$$d[l];
       },
       set(f) {
-        f = Rn(l, f, t), this.$$d[l] = f;
+        f = Sn(l, f, t), this.$$d[l] = f;
         var c = this.$$c;
         if (c) {
           var m = Wt(c, l)?.get;
@@ -5912,11 +5918,11 @@ async function ph(e, t = "", r = 1e6, n = 0) {
 var H = /* @__PURE__ */ ((e) => (e.CODE = "code", e.ERROR = "error", e.VERIFIED = "verified", e.VERIFYING = "verifying", e.UNVERIFIED = "unverified", e.EXPIRED = "expired", e))(H || {}), _e = /* @__PURE__ */ ((e) => (e.ERROR = "error", e.LOADING = "loading", e.PLAYING = "playing", e.PAUSED = "paused", e.READY = "ready", e))(_e || {});
 globalThis.altchaPlugins = globalThis.altchaPlugins || [];
 globalThis.altchaI18n = globalThis.altchaI18n || {
-  get: (e) => Cn(globalThis.altchaI18n.store)[e],
+  get: (e) => Rn(globalThis.altchaI18n.store)[e],
   set: (e, t) => {
-    Object.assign(Cn(globalThis.altchaI18n.store), {
+    Object.assign(Rn(globalThis.altchaI18n.store), {
       [e]: t
-    }), globalThis.altchaI18n.store.set(Cn(globalThis.altchaI18n.store));
+    }), globalThis.altchaI18n.store.set(Rn(globalThis.altchaI18n.store));
   },
   store: th({})
 };
@@ -5959,26 +5965,26 @@ function wh(e, t, r, n, o, i, a, l) {
     H.CODE
   ].includes(p(t)) ? r() !== !1 && p(n)?.reportValidity() === !1 ? M(o, !1) : i() ? a() : l() : M(o, !0);
 }
-var vh = /* @__PURE__ */ to('<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="altcha-spinner"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" fill="currentColor" opacity=".25"></path><path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z" fill="currentColor"></path></svg>'), yh = /* @__PURE__ */ Ye('<input type="hidden">'), xh = /* @__PURE__ */ Ye('<div><a target="_blank" class="altcha-logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.33955 16.4279C5.88954 20.6586 12.1971 21.2105 16.4279 17.6604C18.4699 15.947 19.6548 13.5911 19.9352 11.1365L17.9886 10.4279C17.8738 12.5624 16.909 14.6459 15.1423 16.1284C11.7577 18.9684 6.71167 18.5269 3.87164 15.1423C1.03163 11.7577 1.4731 6.71166 4.8577 3.87164C8.24231 1.03162 13.2883 1.4731 16.1284 4.8577C16.9767 5.86872 17.5322 7.02798 17.804 8.2324L19.9522 9.01429C19.7622 7.07737 19.0059 5.17558 17.6604 3.57212C14.1104 -0.658624 7.80283 -1.21043 3.57212 2.33956C-0.658625 5.88958 -1.21046 12.1971 2.33955 16.4279Z" fill="currentColor"></path><path d="M3.57212 2.33956C1.65755 3.94607 0.496389 6.11731 0.12782 8.40523L2.04639 9.13961C2.26047 7.15832 3.21057 5.25375 4.8577 3.87164C8.24231 1.03162 13.2883 1.4731 16.1284 4.8577L13.8302 6.78606L19.9633 9.13364C19.7929 7.15555 19.0335 5.20847 17.6604 3.57212C14.1104 -0.658624 7.80283 -1.21043 3.57212 2.33956Z" fill="currentColor"></path><path d="M7 10H5C5 12.7614 7.23858 15 10 15C12.7614 15 15 12.7614 15 10H13C13 11.6569 11.6569 13 10 13C8.3431 13 7 11.6569 7 10Z" fill="currentColor"></path></svg></a></div>'), Eh = /* @__PURE__ */ to('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8659 3.00017L22.3922 19.5002C22.6684 19.9785 22.5045 20.5901 22.0262 20.8662C21.8742 20.954 21.7017 21.0002 21.5262 21.0002H2.47363C1.92135 21.0002 1.47363 20.5525 1.47363 20.0002C1.47363 19.8246 1.51984 19.6522 1.60761 19.5002L11.1339 3.00017C11.41 2.52187 12.0216 2.358 12.4999 2.63414C12.6519 2.72191 12.7782 2.84815 12.8659 3.00017ZM10.9999 16.0002V18.0002H12.9999V16.0002H10.9999ZM10.9999 9.00017V14.0002H12.9999V9.00017H10.9999Z"></path></svg>'), _h = /* @__PURE__ */ to('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15 7C15 6.44772 15.4477 6 16 6C16.5523 6 17 6.44772 17 7V17C17 17.5523 16.5523 18 16 18C15.4477 18 15 17.5523 15 17V7ZM7 7C7 6.44772 7.44772 6 8 6C8.55228 6 9 6.44772 9 7V17C9 17.5523 8.55228 18 8 18C7.44772 18 7 17.5523 7 17V7Z"></path></svg>'), Ah = /* @__PURE__ */ to('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12H7C8.10457 12 9 12.8954 9 14V19C9 20.1046 8.10457 21 7 21H4C2.89543 21 2 20.1046 2 19V12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12V19C22 20.1046 21.1046 21 20 21H17C15.8954 21 15 20.1046 15 19V14C15 12.8954 15.8954 12 17 12H20C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12Z"></path></svg>'), Sh = /* @__PURE__ */ Ye('<button type="button" class="altcha-code-challenge-audio"><!></button>'), Ch = /* @__PURE__ */ Ye("<audio hidden autoplay><source></audio>"), Rh = /* @__PURE__ */ Ye('<div class="altcha-code-challenge" role="dialog"><div class="altcha-code-challenge-arrow"></div> <form data-code-challenge-form="1"><img class="altcha-code-challenge-image" alt=""> <input type="text" autocomplete="off" name="code" class="altcha-code-challenge-input" required> <div class="altcha-code-challenge-buttons"><div class="altcha-code-challenge-buttons-left"><!> <button type="button" class="altcha-code-challenge-reload"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2V4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 9.25022 5.38734 6.82447 7.50024 5.38451L7.5 8H9.5V2L3.5 2V4L5.99918 3.99989C3.57075 5.82434 2 8.72873 2 12Z"></path></svg></button></div> <button type="submit" class="altcha-code-challenge-verify"><!> </button></div> <!></form></div>'), kh = /* @__PURE__ */ Ye("<div><!></div>"), Oh = /* @__PURE__ */ Ye("<div><!></div>"), Th = /* @__PURE__ */ Ye('<div class="altcha-error"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg> <!></div>'), $h = /* @__PURE__ */ Ye('<div class="altcha-footer"><div><!></div></div>'), Fh = /* @__PURE__ */ Ye('<div class="altcha-anchor-arrow"></div>'), Ph = /* @__PURE__ */ Ye('<!> <div class="altcha"><div class="altcha-main"><div><!> <input type="checkbox"></div> <label class="altcha-label"><!></label> <!> <!> <!></div> <!> <!> <!></div>', 1);
+var vh = /* @__PURE__ */ to('<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="altcha-spinner"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" fill="currentColor" opacity=".25"></path><path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z" fill="currentColor"></path></svg>'), yh = /* @__PURE__ */ Ye('<input type="hidden">'), xh = /* @__PURE__ */ Ye('<div><a target="_blank" class="altcha-logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.33955 16.4279C5.88954 20.6586 12.1971 21.2105 16.4279 17.6604C18.4699 15.947 19.6548 13.5911 19.9352 11.1365L17.9886 10.4279C17.8738 12.5624 16.909 14.6459 15.1423 16.1284C11.7577 18.9684 6.71167 18.5269 3.87164 15.1423C1.03163 11.7577 1.4731 6.71166 4.8577 3.87164C8.24231 1.03162 13.2883 1.4731 16.1284 4.8577C16.9767 5.86872 17.5322 7.02798 17.804 8.2324L19.9522 9.01429C19.7622 7.07737 19.0059 5.17558 17.6604 3.57212C14.1104 -0.658624 7.80283 -1.21043 3.57212 2.33956C-0.658625 5.88958 -1.21046 12.1971 2.33955 16.4279Z" fill="currentColor"></path><path d="M3.57212 2.33956C1.65755 3.94607 0.496389 6.11731 0.12782 8.40523L2.04639 9.13961C2.26047 7.15832 3.21057 5.25375 4.8577 3.87164C8.24231 1.03162 13.2883 1.4731 16.1284 4.8577L13.8302 6.78606L19.9633 9.13364C19.7929 7.15555 19.0335 5.20847 17.6604 3.57212C14.1104 -0.658624 7.80283 -1.21043 3.57212 2.33956Z" fill="currentColor"></path><path d="M7 10H5C5 12.7614 7.23858 15 10 15C12.7614 15 15 12.7614 15 10H13C13 11.6569 11.6569 13 10 13C8.3431 13 7 11.6569 7 10Z" fill="currentColor"></path></svg></a></div>'), Eh = /* @__PURE__ */ to('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12.8659 3.00017L22.3922 19.5002C22.6684 19.9785 22.5045 20.5901 22.0262 20.8662C21.8742 20.954 21.7017 21.0002 21.5262 21.0002H2.47363C1.92135 21.0002 1.47363 20.5525 1.47363 20.0002C1.47363 19.8246 1.51984 19.6522 1.60761 19.5002L11.1339 3.00017C11.41 2.52187 12.0216 2.358 12.4999 2.63414C12.6519 2.72191 12.7782 2.84815 12.8659 3.00017ZM10.9999 16.0002V18.0002H12.9999V16.0002H10.9999ZM10.9999 9.00017V14.0002H12.9999V9.00017H10.9999Z"></path></svg>'), _h = /* @__PURE__ */ to('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M15 7C15 6.44772 15.4477 6 16 6C16.5523 6 17 6.44772 17 7V17C17 17.5523 16.5523 18 16 18C15.4477 18 15 17.5523 15 17V7ZM7 7C7 6.44772 7.44772 6 8 6C8.55228 6 9 6.44772 9 7V17C9 17.5523 8.55228 18 8 18C7.44772 18 7 17.5523 7 17V7Z"></path></svg>'), Ah = /* @__PURE__ */ to('<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 12H7C8.10457 12 9 12.8954 9 14V19C9 20.1046 8.10457 21 7 21H4C2.89543 21 2 20.1046 2 19V12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12V19C22 20.1046 21.1046 21 20 21H17C15.8954 21 15 20.1046 15 19V14C15 12.8954 15.8954 12 17 12H20C20 7.58172 16.4183 4 12 4C7.58172 4 4 7.58172 4 12Z"></path></svg>'), Ch = /* @__PURE__ */ Ye('<button type="button" class="altcha-code-challenge-audio"><!></button>'), Rh = /* @__PURE__ */ Ye("<audio hidden autoplay><source></audio>"), Sh = /* @__PURE__ */ Ye('<div class="altcha-code-challenge" role="dialog"><div class="altcha-code-challenge-arrow"></div> <form data-code-challenge-form="1"><img class="altcha-code-challenge-image" alt=""> <input type="text" autocomplete="off" name="code" class="altcha-code-challenge-input" required> <div class="altcha-code-challenge-buttons"><div class="altcha-code-challenge-buttons-left"><!> <button type="button" class="altcha-code-challenge-reload"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2V4C16.4183 4 20 7.58172 20 12C20 16.4183 16.4183 20 12 20C7.58172 20 4 16.4183 4 12C4 9.25022 5.38734 6.82447 7.50024 5.38451L7.5 8H9.5V2L3.5 2V4L5.99918 3.99989C3.57075 5.82434 2 8.72873 2 12Z"></path></svg></button></div> <button type="submit" class="altcha-code-challenge-verify"><!> </button></div> <!></form></div>'), kh = /* @__PURE__ */ Ye("<div><!></div>"), Oh = /* @__PURE__ */ Ye("<div><!></div>"), Th = /* @__PURE__ */ Ye('<div class="altcha-error"><svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg> <!></div>'), $h = /* @__PURE__ */ Ye('<div class="altcha-footer"><div><!></div></div>'), Fh = /* @__PURE__ */ Ye('<div class="altcha-anchor-arrow"></div>'), Ph = /* @__PURE__ */ Ye('<!> <div class="altcha"><div class="altcha-main"><div><!> <input type="checkbox"></div> <label class="altcha-label"><!></label> <!> <!> <!></div> <!> <!> <!></div>', 1);
 function Lh(e, t) {
   fl(t, !0);
   const [r, n] = nh(), o = () => rh(kl, "$altchaI18nStore", r);
-  let i = J(t, "auto", 7, void 0), a = J(t, "blockspam", 7, void 0), l = J(t, "challengeurl", 7, void 0), f = J(t, "challengejson", 7, void 0), c = J(t, "credentials", 7, void 0), m = J(t, "customfetch", 7, void 0), b = J(t, "debug", 7, !1), x = J(t, "delay", 7, 0), O = J(t, "disableautofocus", 7, !1), S = J(t, "refetchonexpire", 7, !0), $ = J(t, "disablerefetchonexpire", 23, () => !S()), T = J(t, "expire", 7, void 0), L = J(t, "floating", 7, void 0), U = J(t, "floatinganchor", 7, void 0), V = J(t, "floatingoffset", 7, void 0), W = J(t, "floatingpersist", 7, !1), q = J(t, "hidefooter", 7, !1), ae = J(t, "hidelogo", 7, !1), ge = J(t, "id", 7, void 0), Ve = J(t, "language", 7, void 0), G = J(t, "name", 7, "altcha"), Be = J(t, "maxnumber", 7, 1e6), ze = J(t, "mockerror", 7, !1), u = J(t, "obfuscated", 7, void 0), h = J(t, "overlay", 7, void 0), g = J(t, "overlaycontent", 7, void 0), d = J(t, "plugins", 7, void 0), D = J(t, "sentinel", 7, void 0), R = J(t, "spamfilter", 7, !1), k = J(t, "strings", 7, void 0), N = J(t, "test", 7, !1), Y = J(t, "verifyurl", 7, void 0), ut = J(t, "workers", 23, () => Math.min(16, navigator.hardwareConcurrency || 8)), wt = J(t, "workerurl", 7, void 0);
-  const { altchaI18n: Rl } = globalThis, kl = Rl.store, bi = ["SHA-256", "SHA-384", "SHA-512"], Ol = "https://altcha.org/", vt = (s, v) => {
+  let i = J(t, "auto", 7, void 0), a = J(t, "blockspam", 7, void 0), l = J(t, "challengeurl", 7, void 0), f = J(t, "challengejson", 7, void 0), c = J(t, "credentials", 7, void 0), m = J(t, "customfetch", 7, void 0), b = J(t, "debug", 7, !1), x = J(t, "delay", 7, 0), O = J(t, "disableautofocus", 7, !1), C = J(t, "refetchonexpire", 7, !0), $ = J(t, "disablerefetchonexpire", 23, () => !C()), T = J(t, "expire", 7, void 0), L = J(t, "floating", 7, void 0), U = J(t, "floatinganchor", 7, void 0), V = J(t, "floatingoffset", 7, void 0), W = J(t, "floatingpersist", 7, !1), q = J(t, "hidefooter", 7, !1), ae = J(t, "hidelogo", 7, !1), ge = J(t, "id", 7, void 0), Ve = J(t, "language", 7, void 0), G = J(t, "name", 7, "altcha"), Be = J(t, "maxnumber", 7, 1e6), ze = J(t, "mockerror", 7, !1), u = J(t, "obfuscated", 7, void 0), h = J(t, "overlay", 7, void 0), g = J(t, "overlaycontent", 7, void 0), d = J(t, "plugins", 7, void 0), D = J(t, "sentinel", 7, void 0), S = J(t, "spamfilter", 7, !1), k = J(t, "strings", 7, void 0), N = J(t, "test", 7, !1), Y = J(t, "verifyurl", 7, void 0), ut = J(t, "workers", 23, () => Math.min(16, navigator.hardwareConcurrency || 8)), wt = J(t, "workerurl", 7, void 0);
+  const { altchaI18n: Sl } = globalThis, kl = Sl.store, bi = ["SHA-256", "SHA-384", "SHA-512"], Ol = "https://altcha.org/", vt = (s, v) => {
     t.$$host.dispatchEvent(new CustomEvent(s, { detail: v }));
   }, wi = document.documentElement.lang?.split("-")?.[0], ro = /* @__PURE__ */ Ur(() => l() && new URL(l(), location.origin).host.endsWith(".altcha.org") && !!l()?.includes("apiKey=ckey_")), on = /* @__PURE__ */ Ur(() => f() ? Fi(f()) : void 0), Tl = /* @__PURE__ */ Ur(() => k() ? Fi(k()) : {}), se = /* @__PURE__ */ Ur(() => ({
     ...xi(o()),
     ...p(Tl)
   })), vi = /* @__PURE__ */ Ur(() => `${ge() || G()}_checkbox_${Math.round(Math.random() * 1e8)}`);
-  let It = /* @__PURE__ */ ie(null), _r = /* @__PURE__ */ ie(!1), me = /* @__PURE__ */ ie(null), K = /* @__PURE__ */ ie(Rt(H.UNVERIFIED)), ue = /* @__PURE__ */ ie(void 0), Ar = /* @__PURE__ */ ie(null), yt = /* @__PURE__ */ ie(null), Ne = /* @__PURE__ */ ie(null), no = /* @__PURE__ */ ie(null), Qt = /* @__PURE__ */ ie(null), oe = /* @__PURE__ */ ie(null), Sr = /* @__PURE__ */ ie(null), Nt = /* @__PURE__ */ ie(null), Ze = null, be = /* @__PURE__ */ ie(null), Dt = /* @__PURE__ */ ie(!1), xt = [], oo = /* @__PURE__ */ ie(!1), Qe = /* @__PURE__ */ ie(null);
+  let It = /* @__PURE__ */ ie(null), _r = /* @__PURE__ */ ie(!1), me = /* @__PURE__ */ ie(null), K = /* @__PURE__ */ ie(St(H.UNVERIFIED)), ue = /* @__PURE__ */ ie(void 0), Ar = /* @__PURE__ */ ie(null), yt = /* @__PURE__ */ ie(null), Ne = /* @__PURE__ */ ie(null), no = /* @__PURE__ */ ie(null), Qt = /* @__PURE__ */ ie(null), oe = /* @__PURE__ */ ie(null), Cr = /* @__PURE__ */ ie(null), Nt = /* @__PURE__ */ ie(null), Ze = null, be = /* @__PURE__ */ ie(null), Dt = /* @__PURE__ */ ie(!1), xt = [], oo = /* @__PURE__ */ ie(!1), Qe = /* @__PURE__ */ ie(null);
   zo(() => {
     ql(p(Nt));
   }), zo(() => {
     Vl(p(K));
   }), eh(() => {
-    $l(), M(Sr, null), p(oe) && (p(oe).removeEventListener("submit", Ri), p(oe).removeEventListener("reset", ki), p(oe).removeEventListener("focusin", Ci), M(oe, null)), Ze && (clearTimeout(Ze), Ze = null), document.removeEventListener("click", Ai), document.removeEventListener("scroll", Si), window.removeEventListener("resize", $i);
+    $l(), M(Cr, null), p(oe) && (p(oe).removeEventListener("submit", Si), p(oe).removeEventListener("reset", ki), p(oe).removeEventListener("focusin", Ri), M(oe, null)), Ze && (clearTimeout(Ze), Ze = null), document.removeEventListener("click", Ai), document.removeEventListener("scroll", Ci), window.removeEventListener("resize", $i);
   }), yl(() => {
-    X("mounted", "2.2.4"), X("workers", ut()), Il(), X("plugins", xt.length ? xt.map((s) => s.constructor.pluginName).join(", ") : "none"), N() && X("using test mode"), T() && ao(T()), i() !== void 0 && X("auto", i()), L() !== void 0 && Ni(L()), M(oe, p(ue)?.closest("form"), !0), p(oe) && (p(oe).addEventListener("submit", Ri, { capture: !0 }), p(oe).addEventListener("reset", ki), (i() === "onfocus" || W() === "focus") && p(oe).addEventListener("focusin", Ci)), h() && Di(!0), i() === "onload" && (u() ? Cr() : ft()), p(ro) && (q() || ae()) && X("Attributes hidefooter and hidelogo ignored because usage with free API Keys requires attribution."), requestAnimationFrame(() => {
+    X("mounted", "2.2.4"), X("workers", ut()), Il(), X("plugins", xt.length ? xt.map((s) => s.constructor.pluginName).join(", ") : "none"), N() && X("using test mode"), T() && ao(T()), i() !== void 0 && X("auto", i()), L() !== void 0 && Ni(L()), M(oe, p(ue)?.closest("form"), !0), p(oe) && (p(oe).addEventListener("submit", Si, { capture: !0 }), p(oe).addEventListener("reset", ki), (i() === "onfocus" || W() === "focus") && p(oe).addEventListener("focusin", Ri)), h() && Di(!0), i() === "onload" && (u() ? Rr() : ft()), p(ro) && (q() || ae()) && X("Attributes hidefooter and hidelogo ignored because usage with free API Keys requires attribution."), requestAnimationFrame(() => {
       vt("load");
     });
   });
@@ -6017,7 +6023,7 @@ function Lh(e, t) {
       X("fetching challenge from", l());
       const s = {
         credentials: typeof c() == "boolean" ? "include" : c(),
-        headers: R() !== !1 ? { "x-altcha-spam-filter": "1" } : {}
+        headers: S() !== !1 ? { "x-altcha-spam-filter": "1" } : {}
       }, v = await io()(l(), s);
       if (!v || !(v instanceof Response))
         throw new Error("Custom fetch function did not return a response.");
@@ -6060,7 +6066,7 @@ function Lh(e, t) {
     return s[I || "en"];
   }
   function Ll() {
-    return R() === "ipAddress" ? {
+    return S() === "ipAddress" ? {
       blockedCountries: void 0,
       classifier: void 0,
       disableRules: void 0,
@@ -6071,7 +6077,7 @@ function Lh(e, t) {
       ipAddress: void 0,
       text: void 0,
       timeZone: void 0
-    } : typeof R() == "object" ? R() : {
+    } : typeof S() == "object" ? S() : {
       blockedCountries: void 0,
       classifier: void 0,
       disableRules: void 0,
@@ -6108,7 +6114,7 @@ function Lh(e, t) {
     for (const v of globalThis.altchaPlugins)
       (!s || s.includes(v.pluginName)) && xt.push(new v({
         el: p(ue),
-        clarify: Cr,
+        clarify: Rr,
         dispatch: vt,
         getConfiguration: ji,
         getFloatingAnchor: Hi,
@@ -6157,7 +6163,7 @@ function Lh(e, t) {
       }
       M(Dt, !0), Li(an(p(me).challenge, p(me).solution), F).then(({ reason: I, verified: P }) => {
         P ? (M(me, null), et(H.VERIFIED), X("verified"), ko().then(() => {
-          p(no)?.focus(), vt("verified", { payload: p(Qe) }), i() === "onsubmit" ? Ii(p(Sr)) : h() && Rr();
+          p(no)?.focus(), vt("verified", { payload: p(Qe) }), i() === "onsubmit" ? Ii(p(Cr)) : h() && Sr();
         })) : (Mt(), M(Nt, I || "Verification failed", !0));
       }).catch((I) => {
         M(me, null), et(H.ERROR, I), X("sentinel verification failed:", I);
@@ -6168,21 +6174,21 @@ function Lh(e, t) {
   }
   function Ai(s) {
     const v = s.target;
-    L() && v && !p(ue).contains(v) && (p(K) === H.VERIFIED && W() === !1 || p(K) === H.VERIFIED && W() === "focus" && !p(oe)?.matches(":focus-within") || i() === "off" && p(K) === H.UNVERIFIED) && Rr();
+    L() && v && !p(ue).contains(v) && (p(K) === H.VERIFIED && W() === !1 || p(K) === H.VERIFIED && W() === "focus" && !p(oe)?.matches(":focus-within") || i() === "off" && p(K) === H.UNVERIFIED) && Sr();
   }
-  function Si() {
+  function Ci() {
     L() && p(K) !== H.UNVERIFIED && kr();
   }
   function ql(s) {
     for (const v of xt)
       typeof v.onErrorChange == "function" && v.onErrorChange(p(Nt));
   }
-  function Ci(s) {
+  function Ri(s) {
     p(K) === H.UNVERIFIED ? ft() : L() && W() === "focus" && p(K) === H.VERIFIED && sn();
   }
-  function Ri(s) {
-    s.target?.hasAttribute("data-code-challenge-form") || (M(Sr, s.submitter, !0), p(oe) && i() === "onsubmit" ? (p(Sr)?.blur(), p(K) === H.UNVERIFIED ? (s.preventDefault(), s.stopPropagation(), ft().then(() => {
-      Ii(p(Sr));
+  function Si(s) {
+    s.target?.hasAttribute("data-code-challenge-form") || (M(Cr, s.submitter, !0), p(oe) && i() === "onsubmit" ? (p(Cr)?.blur(), p(K) === H.UNVERIFIED ? (s.preventDefault(), s.stopPropagation(), ft().then(() => {
+      Ii(p(Cr));
     })) : p(K) !== H.VERIFIED && (s.preventDefault(), s.stopPropagation(), p(K) === H.VERIFYING && Oi())) : p(oe) && L() && i() === "off" && p(K) === H.UNVERIFIED && (s.preventDefault(), s.stopPropagation(), sn()));
   }
   function ki() {
@@ -6201,7 +6207,7 @@ function Lh(e, t) {
       typeof v.onStateChange == "function" && v.onStateChange(p(K));
     L() && p(K) !== H.UNVERIFIED && requestAnimationFrame(() => {
       kr();
-    }), M(_r, p(K) === H.VERIFIED), h() && p(Ne) && (p(K) !== H.UNVERIFIED ? sn() : Rr());
+    }), M(_r, p(K) === H.VERIFIED), h() && p(Ne) && (p(K) !== H.UNVERIFIED ? sn() : Sr());
   }
   function $i() {
     L() && kr();
@@ -6221,20 +6227,20 @@ function Lh(e, t) {
       throw new Error("Attribute verifyurl not set.");
     X("requesting server verification from", Y());
     const v = { payload: s };
-    if (R() !== !1) {
+    if (S() !== !1) {
       const {
         blockedCountries: P,
         classifier: Q,
         disableRules: Z,
         email: fe,
         expectedLanguages: ke,
-        expectedCountries: Se,
+        expectedCountries: Ce,
         fields: De,
         ipAddress: Et,
         text: tr,
         timeZone: un
       } = Ll();
-      v.blockedCountries = P, v.classifier = Q, v.disableRules = Z, v.email = fe === !1 ? void 0 : Pl(fe), v.expectedCountries = Se, v.expectedLanguages = ke || (wi ? [wi] : void 0), v.fields = De === !1 ? void 0 : Ei(De), v.ipAddress = Et === !1 ? void 0 : Et || "auto", v.text = tr, v.timeZone = un === !1 ? void 0 : un || Ga();
+      v.blockedCountries = P, v.classifier = Q, v.disableRules = Z, v.email = fe === !1 ? void 0 : Pl(fe), v.expectedCountries = Ce, v.expectedLanguages = ke || (wi ? [wi] : void 0), v.fields = De === !1 ? void 0 : Ei(De), v.ipAddress = Et === !1 ? void 0 : Et || "auto", v.text = tr, v.timeZone = un === !1 ? void 0 : un || Ga();
     }
     const F = await io()(Y(), {
       body: JSON.stringify(v),
@@ -6274,7 +6280,7 @@ function Lh(e, t) {
     X("expire", s), Ze && (clearTimeout(Ze), Ze = null), s < 1 ? yi() : Ze = setTimeout(yi, s);
   }
   function Ni(s) {
-    X("floating", s), L() !== s && (p(ue).style.left = "", p(ue).style.top = ""), L(s === !0 || s === "" ? "auto" : s === !1 || s === "false" ? void 0 : L()), L() ? (i() || i("onsubmit"), document.addEventListener("scroll", Si), document.addEventListener("click", Ai), window.addEventListener("resize", $i)) : i() === "onsubmit" && i(void 0);
+    X("floating", s), L() !== s && (p(ue).style.left = "", p(ue).style.top = ""), L(s === !0 || s === "" ? "auto" : s === !1 || s === "false" ? void 0 : L()), L() ? (i() || i("onsubmit"), document.addEventListener("scroll", Ci), document.addEventListener("click", Ai), window.addEventListener("resize", $i)) : i() === "onsubmit" && i(void 0);
   }
   function Di(s) {
     if (X("overlay", s), h(s), s) {
@@ -6334,7 +6340,7 @@ function Lh(e, t) {
     const Q = Math.ceil(v / F);
     return { promise: (async () => {
       const Z = await Promise.all(P.map((fe, ke) => {
-        const Se = ke * Q;
+        const Ce = ke * Q;
         return I.signal.addEventListener("abort", () => {
           fe.postMessage({ type: "abort" });
         }), new Promise((De) => {
@@ -6345,8 +6351,8 @@ function Lh(e, t) {
             De(Et.data);
           }), fe.postMessage({
             payload: s,
-            max: Se + Q,
-            start: Se,
+            max: Ce + Q,
+            start: Ce,
             type: "work"
           });
         });
@@ -6356,7 +6362,7 @@ function Lh(e, t) {
       return Z.find((fe) => !!fe) || null;
     })(), controller: I };
   }
-  async function Cr() {
+  async function Rr() {
     if (!u()) {
       et(H.ERROR);
       return;
@@ -6370,7 +6376,7 @@ function Lh(e, t) {
       return s.clarify();
   }
   function Bi(s) {
-    s.obfuscated !== void 0 && u(s.obfuscated), s.auto !== void 0 && (i(s.auto), i() === "onload" && (u() ? Cr() : ft())), s.blockspam !== void 0 && a(!!s.blockspam), s.customfetch !== void 0 && m(s.customfetch), s.floatinganchor !== void 0 && U(s.floatinganchor), s.delay !== void 0 && x(s.delay), s.floatingoffset !== void 0 && V(s.floatingoffset), s.floating !== void 0 && Ni(s.floating), s.expire !== void 0 && (ao(s.expire), T(s.expire)), s.challenge && (f(typeof s.challenge == "string" ? s.challenge : JSON.stringify(s.challenge)), Mi(p(on))), s.challengeurl !== void 0 && l(s.challengeurl), s.debug !== void 0 && b(!!s.debug), s.hidefooter !== void 0 && q(!!s.hidefooter), s.hidelogo !== void 0 && ae(!!s.hidelogo), s.language !== void 0 && k(xi(o(), [s.language])), s.maxnumber !== void 0 && Be(+s.maxnumber), s.mockerror !== void 0 && ze(!!s.mockerror), s.name !== void 0 && G(s.name), s.overlaycontent !== void 0 && g(s.overlaycontent), s.overlay !== void 0 && Di(s.overlay), s.refetchonexpire !== void 0 && $(!s.refetchonexpire), s.disablerefetchonexpire !== void 0 && $(!s.disablerefetchonexpire), s.sentinel !== void 0 && typeof s.sentinel == "object" && D(s.sentinel), s.spamfilter !== void 0 && R(typeof s.spamfilter == "object" ? s.spamfilter : !!s.spamfilter), s.strings && k(typeof s.strings == "string" ? s.strings : JSON.stringify(s.strings)), s.test !== void 0 && N(typeof s.test == "number" ? s.test : !!s.test), s.verifyurl !== void 0 && Y(s.verifyurl), s.workers !== void 0 && ut(+s.workers), s.workerurl !== void 0 && wt(s.workerurl);
+    s.obfuscated !== void 0 && u(s.obfuscated), s.auto !== void 0 && (i(s.auto), i() === "onload" && (u() ? Rr() : ft())), s.blockspam !== void 0 && a(!!s.blockspam), s.customfetch !== void 0 && m(s.customfetch), s.floatinganchor !== void 0 && U(s.floatinganchor), s.delay !== void 0 && x(s.delay), s.floatingoffset !== void 0 && V(s.floatingoffset), s.floating !== void 0 && Ni(s.floating), s.expire !== void 0 && (ao(s.expire), T(s.expire)), s.challenge && (f(typeof s.challenge == "string" ? s.challenge : JSON.stringify(s.challenge)), Mi(p(on))), s.challengeurl !== void 0 && l(s.challengeurl), s.debug !== void 0 && b(!!s.debug), s.hidefooter !== void 0 && q(!!s.hidefooter), s.hidelogo !== void 0 && ae(!!s.hidelogo), s.language !== void 0 && k(xi(o(), [s.language])), s.maxnumber !== void 0 && Be(+s.maxnumber), s.mockerror !== void 0 && ze(!!s.mockerror), s.name !== void 0 && G(s.name), s.overlaycontent !== void 0 && g(s.overlaycontent), s.overlay !== void 0 && Di(s.overlay), s.refetchonexpire !== void 0 && $(!s.refetchonexpire), s.disablerefetchonexpire !== void 0 && $(!s.disablerefetchonexpire), s.sentinel !== void 0 && typeof s.sentinel == "object" && D(s.sentinel), s.spamfilter !== void 0 && S(typeof s.spamfilter == "object" ? s.spamfilter : !!s.spamfilter), s.strings && k(typeof s.strings == "string" ? s.strings : JSON.stringify(s.strings)), s.test !== void 0 && N(typeof s.test == "number" ? s.test : !!s.test), s.verifyurl !== void 0 && Y(s.verifyurl), s.workers !== void 0 && ut(+s.workers), s.workerurl !== void 0 && wt(s.workerurl);
   }
   function ji() {
     return {
@@ -6393,7 +6399,7 @@ function Lh(e, t) {
       obfuscated: u(),
       overlay: h(),
       refetchonexpire: !$(),
-      spamfilter: R(),
+      spamfilter: S(),
       strings: p(se),
       test: N(),
       verifyurl: Y(),
@@ -6410,7 +6416,7 @@ function Lh(e, t) {
   function qi() {
     return p(K);
   }
-  function Rr() {
+  function Sr() {
     p(ue).style.display = "none", h() && p(Ne) && (p(Ne).style.display = "none");
   }
   function kr(s = 20) {
@@ -6459,7 +6465,7 @@ function Lh(e, t) {
       p(me) ? (et(H.CODE), ko().then(() => {
         vt("code", { codeChallenge: p(me) });
       })) : p(Qe) && (et(H.VERIFIED), X("verified"), ko().then(() => {
-        vt("verified", { payload: p(Qe) }), h() && Rr();
+        vt("verified", { payload: p(Qe) }), h() && Sr();
       }));
     }).catch((s) => {
       X(s), et(H.ERROR, s.message);
@@ -6482,11 +6488,11 @@ function Lh(e, t) {
   Va(Ut), Ut.__change = [
     wh,
     K,
-    R,
+    S,
     oe,
     _r,
     u,
-    Cr,
+    Rr,
     ft
   ], wn(Ut, (s) => M(no, s), () => p(no)), ve(ln);
   var cn = xe(ln, 2), Kl = ye(cn);
@@ -6502,11 +6508,11 @@ function Lh(e, t) {
         }, I = (P, Q) => {
           {
             var Z = (ke) => {
-              var Se = bn(), De = Mr(Se);
-              jt(De, () => p(se).verificationRequired), pe(ke, Se);
+              var Ce = bn(), De = Mr(Ce);
+              jt(De, () => p(se).verificationRequired), pe(ke, Ce);
             }, fe = (ke) => {
-              var Se = bn(), De = Mr(Se);
-              jt(De, () => p(se).label), pe(ke, Se);
+              var Ce = bn(), De = Mr(Ce);
+              jt(De, () => p(se).label), pe(ke, Ce);
             };
             Ee(
               P,
@@ -6556,7 +6562,7 @@ function Lh(e, t) {
   var ec = xe(Xi, 2);
   {
     var tc = (s) => {
-      var v = Rh(), F = xe(ye(v), 2), I = ye(F), P = xe(I, 2);
+      var v = Sh(), F = xe(ye(v), 2), I = ye(F), P = xe(I, 2);
       Ud(P, !O()), P.__keydown = [
         mh,
         Ti
@@ -6564,7 +6570,7 @@ function Lh(e, t) {
       var Q = xe(P, 2), Z = ye(Q), fe = ye(Z);
       {
         var ke = (We) => {
-          var we = Sh();
+          var we = Ch();
           we.__click = Ti;
           var fn = ye(we);
           {
@@ -6614,8 +6620,8 @@ function Lh(e, t) {
           p(me).challenge.codeChallenge.audio && We(ke);
         });
       }
-      var Se = xe(fe, 2);
-      Se.__click = [bh, ft], ve(Z);
+      var Ce = xe(fe, 2);
+      Ce.__click = [bh, ft], ve(Z);
       var De = xe(Z, 2), Et = ye(De);
       {
         var tr = (We) => {
@@ -6630,18 +6636,18 @@ function Lh(e, t) {
       var sc = xe(Q, 2);
       {
         var lc = (We) => {
-          var we = Ch(), fn = ye(we);
+          var we = Rh(), fn = ye(we);
           ve(we), wn(we, (Or) => M(yt, Or), () => p(yt)), nt((Or) => te(fn, "src", Or), [
             () => _i(p(me).challenge.codeChallenge.audio, { language: Ve() })
-          ]), St("loadstart", we, Ul), St("canplay", we, Ml), St("pause", we, jl), St("playing", we, Bl), St("ended", we, Nl), St("error", fn, Dl), pe(We, we);
+          ]), Ct("loadstart", we, Ul), Ct("canplay", we, Ml), Ct("pause", we, jl), Ct("playing", we, Bl), Ct("ended", we, Nl), Ct("error", fn, Dl), pe(We, we);
         };
         Ee(sc, (We) => {
           p(me).challenge.codeChallenge.audio && p(oo) && We(lc);
         });
       }
       ve(F), ve(v), nt(() => {
-        te(v, "aria-label", p(se).verificationRequired), te(I, "src", p(me).challenge.codeChallenge.image), te(P, "minlength", p(me).challenge.codeChallenge.length || 1), te(P, "maxlength", p(me).challenge.codeChallenge.length), te(P, "placeholder", p(se).enterCode), te(P, "aria-label", p(be) === _e.LOADING ? p(se).loading : p(be) === _e.PLAYING ? "" : p(se).enterCodeAria), te(P, "aria-live", p(be) ? "assertive" : "polite"), te(P, "aria-busy", p(be) === _e.LOADING), P.disabled = p(Dt), te(Se, "aria-label", p(se).reload), te(Se, "title", p(se).reload), Se.disabled = p(Dt), De.disabled = p(Dt), te(De, "aria-label", p(se).verify), qd(un, ` ${p(se).verify ?? ""}`);
-      }), St("submit", F, Hl, !0), pe(s, v);
+        te(v, "aria-label", p(se).verificationRequired), te(I, "src", p(me).challenge.codeChallenge.image), te(P, "minlength", p(me).challenge.codeChallenge.length || 1), te(P, "maxlength", p(me).challenge.codeChallenge.length), te(P, "placeholder", p(se).enterCode), te(P, "aria-label", p(be) === _e.LOADING ? p(se).loading : p(be) === _e.PLAYING ? "" : p(se).enterCodeAria), te(P, "aria-live", p(be) ? "assertive" : "polite"), te(P, "aria-busy", p(be) === _e.LOADING), P.disabled = p(Dt), te(Ce, "aria-label", p(se).reload), te(Ce, "title", p(se).reload), Ce.disabled = p(Dt), De.disabled = p(Dt), te(De, "aria-label", p(se).verify), qd(un, ` ${p(se).verify ?? ""}`);
+      }), Ct("submit", F, Hl, !0), pe(s, v);
     };
     Ee(ec, (s) => {
       p(me)?.challenge.codeChallenge && s(tc);
@@ -6699,15 +6705,15 @@ function Lh(e, t) {
         "altcha-checkbox-verifying": p(K) === H.VERIFYING
       })
     ]
-  ), St("invalid", Ut, Oi), Qd(Ut, () => p(_r), (s) => M(_r, s)), pe(e, zi);
+  ), Ct("invalid", Ut, Oi), Qd(Ut, () => p(_r), (s) => M(_r, s)), pe(e, zi);
   var ac = dl({
-    clarify: Cr,
+    clarify: Rr,
     configure: Bi,
     getConfiguration: ji,
     getFloatingAnchor: Hi,
     getPlugin: Jl,
     getState: qi,
-    hide: Rr,
+    hide: Sr,
     repositionFloating: kr,
     reset: Mt,
     setFloatingAnchor: Vi,
@@ -6769,15 +6775,15 @@ function Lh(e, t) {
       O(s), z();
     },
     get refetchonexpire() {
-      return S();
+      return C();
     },
     set refetchonexpire(s = !0) {
-      S(s), z();
+      C(s), z();
     },
     get disablerefetchonexpire() {
       return $();
     },
-    set disablerefetchonexpire(s = !S) {
+    set disablerefetchonexpire(s = !C) {
       $(s), z();
     },
     get expire() {
@@ -6883,10 +6889,10 @@ function Lh(e, t) {
       D(s), z();
     },
     get spamfilter() {
-      return R();
+      return S();
     },
     set spamfilter(s = !1) {
-      R(s), z();
+      S(s), z();
     },
     get strings() {
       return k();
@@ -6978,16 +6984,16 @@ customElements.define("altcha-widget", lh(
   ],
   !1
 ));
-const Sl = '@keyframes overlay-slidein{to{opacity:1;top:50%}}@keyframes altcha-spinner{to{transform:rotate(360deg)}}.altcha{background:var(--altcha-color-base, transparent);border:var(--altcha-border-width, 1px) solid var(--altcha-color-border, #a0a0a0);border-radius:var(--altcha-border-radius, 3px);color:var(--altcha-color-text, currentColor);display:flex;flex-direction:column;max-width:var(--altcha-max-width, 260px);position:relative}.altcha:focus-within{border-color:var(--altcha-color-border-focus, currentColor)}.altcha[data-floating]{background:var(--altcha-color-base, white);display:none;filter:drop-shadow(3px 3px 6px rgba(0,0,0,.2));left:-100%;position:fixed;top:-100%;width:var(--altcha-max-width, 260px);z-index:999999}.altcha[data-floating=top] .altcha-anchor-arrow{border-bottom-color:transparent;border-top-color:var(--altcha-color-border, #a0a0a0);bottom:-12px;top:auto}.altcha[data-floating=bottom]:focus-within::after{border-bottom-color:var(--altcha-color-border-focus, currentColor)}.altcha[data-floating=top]:focus-within::after{border-top-color:var(--altcha-color-border-focus, currentColor)}.altcha[data-floating]:not([data-state=unverified]){display:block}.altcha-anchor-arrow{border:6px solid transparent;border-bottom-color:var(--altcha-color-border, #a0a0a0);content:"";height:0;left:12px;position:absolute;top:-12px;width:0}.altcha-main{align-items:center;display:flex;gap:.4rem;padding:.7rem;position:relative}.altcha-code-challenge{background:var(--altcha-color-base, white);border:1px solid var(--altcha-color-border-focus, currentColor);border-radius:var(--altcha-border-radius, 3px);filter:drop-shadow(3px 3px 6px rgba(0,0,0,.2));padding:.5rem;position:absolute;top:2.5rem;z-index:9999999}.altcha-code-challenge>form{display:flex;flex-direction:column;gap:.5rem}.altcha-code-challenge-input{border:1px solid currentColor;border-radius:3px;box-sizing:border-box;outline:0;font-size:16px;padding:.35rem;width:220px}.altcha-code-challenge-input:focus{outline:2px solid color-mix(in srgb,var(--altcha-color-active, #1D1DC9) 20%,transparent)}.altcha-code-challenge-input:disabled{opacity:.7}.altcha-code-challenge-image{background-color:#fff;border:1px solid currentColor;border-radius:3px;box-sizing:border-box;object-fit:contain;height:50px;width:220px}.altcha-code-challenge-audio,.altcha-code-challenge-reload{background:color-mix(in srgb,var(--altcha-color-text, currentColor) 10%,transparent);border:0;border-radius:3px;color:var(--altcha-color-text, currentColor);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:.35rem}.altcha-code-challenge-audio:disabled,.altcha-code-challenge-reload:disabled,.altcha-code-challenge-verify:disabled{opacity:.7;pointer-events:none}.altcha-code-challenge-audio>*,.altcha-code-challenge-reload>*{height:20px;width:20px}.altcha-code-challenge-buttons{display:flex;justify-content:space-between}.altcha-code-challenge-buttons-left{display:flex;gap:.25rem}.altcha-code-challenge-verify{align-items:center;background:var(--altcha-color-active, #1D1DC9);border:0;border-radius:3px;color:#fff;cursor:pointer;display:flex;gap:.5rem;font-size:100%;padding:.35rem 1rem}.altcha-code-challenge-arrow{border:6px solid transparent;border-bottom-color:var(--altcha-color-border, currentColor);content:"";height:0;left:.15rem;position:absolute;top:-12px;width:0}.altcha[data-floating=top] .altcha-code-challenge{top:-150px}.altcha[data-floating=top] .altcha-code-challenge-arrow{border-bottom-color:transparent;border-top-color:var(--altcha-color-border, currentColor);bottom:-12px;top:auto}.altcha-label{cursor:pointer;flex-grow:1}.altcha-logo{color:currentColor!important;opacity:.7}.altcha-footer:hover,.altcha-logo:hover{opacity:1}.altcha-error{color:var(--altcha-color-error-text, #f23939);display:flex;font-size:.85rem;gap:.3rem;padding:0 .7rem .7rem}.altcha-footer{align-items:center;background-color:var(--altcha-color-footer-bg, transparent);display:flex;font-size:.75rem;opacity:.7;justify-content:end;padding:.2rem .7rem}.altcha-footer a{color:currentColor}.altcha-checkbox{display:flex;align-items:center;justify-content:center;height:24px;position:relative;width:24px}.altcha-checkbox .altcha-spinner{bottom:0;left:0;position:absolute;right:0;top:0}.altcha-checkbox input{width:18px;height:18px;margin:0}.altcha-checkbox-verifying input{appearance:none;opacity:0;pointer-events:none}.altcha-spinner{animation:altcha-spinner .75s infinite linear;transform-origin:center}.altcha-overlay{--altcha-color-base:#fff;--altcha-color-text:#000;animation:overlay-slidein .5s forwards;display:flex;flex-direction:column;gap:.5rem;left:50%;width:260px;opacity:0;position:fixed;top:45%;transform:translate(-50%,-50%)}.altcha-overlay-backdrop{background:rgba(0,0,0,.5);bottom:0;display:none;left:0;position:fixed;right:0;top:0;z-index:99999999}.altcha-overlay-close-button{align-self:flex-end;background:0 0;border:0;padding:.25rem;cursor:pointer;color:currentColor;font-size:130%;line-height:1;opacity:.7}@media (max-height:450px){.altcha-overlay{top:10%!important;transform:translate(-50%,0)}}';
-function Cl(e, t = "__altcha-css") {
+const Cl = '@keyframes overlay-slidein{to{opacity:1;top:50%}}@keyframes altcha-spinner{to{transform:rotate(360deg)}}.altcha{background:var(--altcha-color-base, transparent);border:var(--altcha-border-width, 1px) solid var(--altcha-color-border, #a0a0a0);border-radius:var(--altcha-border-radius, 3px);color:var(--altcha-color-text, currentColor);display:flex;flex-direction:column;max-width:var(--altcha-max-width, 260px);position:relative}.altcha:focus-within{border-color:var(--altcha-color-border-focus, currentColor)}.altcha[data-floating]{background:var(--altcha-color-base, white);display:none;filter:drop-shadow(3px 3px 6px rgba(0,0,0,.2));left:-100%;position:fixed;top:-100%;width:var(--altcha-max-width, 260px);z-index:999999}.altcha[data-floating=top] .altcha-anchor-arrow{border-bottom-color:transparent;border-top-color:var(--altcha-color-border, #a0a0a0);bottom:-12px;top:auto}.altcha[data-floating=bottom]:focus-within::after{border-bottom-color:var(--altcha-color-border-focus, currentColor)}.altcha[data-floating=top]:focus-within::after{border-top-color:var(--altcha-color-border-focus, currentColor)}.altcha[data-floating]:not([data-state=unverified]){display:block}.altcha-anchor-arrow{border:6px solid transparent;border-bottom-color:var(--altcha-color-border, #a0a0a0);content:"";height:0;left:12px;position:absolute;top:-12px;width:0}.altcha-main{align-items:center;display:flex;gap:.4rem;padding:.7rem;position:relative}.altcha-code-challenge{background:var(--altcha-color-base, white);border:1px solid var(--altcha-color-border-focus, currentColor);border-radius:var(--altcha-border-radius, 3px);filter:drop-shadow(3px 3px 6px rgba(0,0,0,.2));padding:.5rem;position:absolute;top:2.5rem;z-index:9999999}.altcha-code-challenge>form{display:flex;flex-direction:column;gap:.5rem}.altcha-code-challenge-input{border:1px solid currentColor;border-radius:3px;box-sizing:border-box;outline:0;font-size:16px;padding:.35rem;width:220px}.altcha-code-challenge-input:focus{outline:2px solid color-mix(in srgb,var(--altcha-color-active, #1D1DC9) 20%,transparent)}.altcha-code-challenge-input:disabled{opacity:.7}.altcha-code-challenge-image{background-color:#fff;border:1px solid currentColor;border-radius:3px;box-sizing:border-box;object-fit:contain;height:50px;width:220px}.altcha-code-challenge-audio,.altcha-code-challenge-reload{background:color-mix(in srgb,var(--altcha-color-text, currentColor) 10%,transparent);border:0;border-radius:3px;color:var(--altcha-color-text, currentColor);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:.35rem}.altcha-code-challenge-audio:disabled,.altcha-code-challenge-reload:disabled,.altcha-code-challenge-verify:disabled{opacity:.7;pointer-events:none}.altcha-code-challenge-audio>*,.altcha-code-challenge-reload>*{height:20px;width:20px}.altcha-code-challenge-buttons{display:flex;justify-content:space-between}.altcha-code-challenge-buttons-left{display:flex;gap:.25rem}.altcha-code-challenge-verify{align-items:center;background:var(--altcha-color-active, #1D1DC9);border:0;border-radius:3px;color:#fff;cursor:pointer;display:flex;gap:.5rem;font-size:100%;padding:.35rem 1rem}.altcha-code-challenge-arrow{border:6px solid transparent;border-bottom-color:var(--altcha-color-border, currentColor);content:"";height:0;left:.15rem;position:absolute;top:-12px;width:0}.altcha[data-floating=top] .altcha-code-challenge{top:-150px}.altcha[data-floating=top] .altcha-code-challenge-arrow{border-bottom-color:transparent;border-top-color:var(--altcha-color-border, currentColor);bottom:-12px;top:auto}.altcha-label{cursor:pointer;flex-grow:1}.altcha-logo{color:currentColor!important;opacity:.7}.altcha-footer:hover,.altcha-logo:hover{opacity:1}.altcha-error{color:var(--altcha-color-error-text, #f23939);display:flex;font-size:.85rem;gap:.3rem;padding:0 .7rem .7rem}.altcha-footer{align-items:center;background-color:var(--altcha-color-footer-bg, transparent);display:flex;font-size:.75rem;opacity:.7;justify-content:end;padding:.2rem .7rem}.altcha-footer a{color:currentColor}.altcha-checkbox{display:flex;align-items:center;justify-content:center;height:24px;position:relative;width:24px}.altcha-checkbox .altcha-spinner{bottom:0;left:0;position:absolute;right:0;top:0}.altcha-checkbox input{width:18px;height:18px;margin:0}.altcha-checkbox-verifying input{appearance:none;opacity:0;pointer-events:none}.altcha-spinner{animation:altcha-spinner .75s infinite linear;transform-origin:center}.altcha-overlay{--altcha-color-base:#fff;--altcha-color-text:#000;animation:overlay-slidein .5s forwards;display:flex;flex-direction:column;gap:.5rem;left:50%;width:260px;opacity:0;position:fixed;top:45%;transform:translate(-50%,-50%)}.altcha-overlay-backdrop{background:rgba(0,0,0,.5);bottom:0;display:none;left:0;position:fixed;right:0;top:0;z-index:99999999}.altcha-overlay-close-button{align-self:flex-end;background:0 0;border:0;padding:.25rem;cursor:pointer;color:currentColor;font-size:130%;line-height:1;opacity:.7}@media (max-height:450px){.altcha-overlay{top:10%!important;transform:translate(-50%,0)}}';
+function Rl(e, t = "__altcha-css") {
   if (!document.getElementById(t)) {
     const r = document.createElement("style");
     r.id = t, r.textContent = e, document.head.appendChild(r);
   }
 }
 globalThis.altchaCreateWorker = (e) => e ? new Worker(new URL(e)) : new jf();
-Cl(Sl);
-Cl(Sl);
+Rl(Cl);
+Rl(Cl);
 const Ka = "https://api.blockbots.org", Yo = "bb-captcha";
 async function Ih() {
   if (customElements.get(Yo)) return;
@@ -7007,9 +7013,9 @@ async function Nh(e, t) {
       const c = JSON.parse(f.body), b = await (await fetch(`${Ka}/v1/captcha/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-API-Key": e },
-        body: JSON.stringify({ payload: c.payload, p: Rs() })
+        body: JSON.stringify({ payload: c.payload, p: Ss() })
       })).json();
-      return b.__bbst && b.__bbts && (Vt("__bbst", b.__bbst, { "Max-Age": 240, Secure: !0 }), Vt("__bbts", b.__bbts, { "Max-Age": 240, Secure: !0 }), b.__bbjwt && Vt("__bbjwt", b.__bbjwt, { "Max-Age": 240, Secure: !0 })), new Response(
+      return b.__bbst && b.__bbts && (Vt("__bbst", b.__bbst, { "Max-Age": 240 }), Vt("__bbts", b.__bbts, { "Max-Age": 240 }), b.__bbjwt && Vt("__bbjwt", b.__bbjwt, { "Max-Age": 240 })), new Response(
         JSON.stringify({ verified: b.success === !0, payload: c.payload }),
         { status: 200, headers: { "Content-Type": "application/json" } }
       );
