@@ -3550,15 +3550,15 @@ function zd(e) {
   try {
     if (!kn || !Number.isFinite(e))
       return;
-    const t = performance.getEntriesByName(Us, "resource").filter((u) => u.startTime >= e);
+    const t = performance.getEntriesByName(Us, "resource").filter((l) => l.startTime >= e);
     if (t.length !== 1)
       return;
-    const { requestStart: r, responseStart: n, connectStart: o, connectEnd: i, transferSize: a } = t[0];
-    if (!(i > o && r > 0 && a > 0))
+    const { requestStart: r, responseStart: n, connectStart: o, connectEnd: i } = t[0];
+    if (!(i > o && r > 0))
       return;
-    const l = n - r;
-    if (l > 0 && l <= _r)
-      return Number(l.toFixed(3));
+    const a = n - r;
+    if (a > 0 && a <= _r)
+      return Number(a.toFixed(3));
   } catch {
   }
 }
